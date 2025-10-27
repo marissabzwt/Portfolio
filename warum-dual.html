@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Warum Dual? - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .dual-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #ECE4E5 0%, #dad5c9 100%);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(25, 43, 81, 0.15);
+    }
+
+    .dual-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .dual-title {
+      color: #192B51;
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .dual-subtitle {
+      color: #72251F;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .key-factors {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .factors-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .factors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .factor-card {
+      background: #ECE4E5;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #72251F;
+    }
+
+    .factor-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .factor-text {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .advantages-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .advantages-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .advantages-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .advantage-item {
+      background: #C6D0DD;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .advantage-icon {
+      font-size: 1.2rem;
+      color: #72251F;
+    }
+
+    .advantage-text {
+      color: #192B51;
+      font-weight: 500;
+    }
+
+    .quote-section {
+      background: linear-gradient(135deg, #72251F, #8B2F23);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 6rem;
+      color: rgba(255,255,255,0.2);
+      font-family: serif;
+    }
+
+    .quote-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-author {
+      text-align: right;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .specialization-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .spec-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .spec-content {
+      background: #ECE4E5;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #8090A8;
+    }
+
+    .spec-highlight {
+      color: #72251F;
+      font-weight: 600;
+    }
+
+    .benefits-overview {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .benefits-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .benefit-card {
+      background: #C6D0DD;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .benefit-title {
+      color: #192B51;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 2rem;
+      transition: background 0.2s;
+    }
+
+    .back-button:hover {
+      background: #6A7A94;
+    }
+
+    @media (max-width: 768px) {
+      .dual-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .dual-title {
+        font-size: 2.2rem;
+      }
+
+      .factors-grid,
+      .advantages-list,
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="dual-container">
+      <div class="dual-header">
+        <h1 class="dual-title">💙 Warum dual?</h1>
+        <p class="dual-subtitle">Die perfekte Verbindung von Theorie und Praxis</p>
+      </div>
+
+      <section class="key-factors">
+        <h2 class="factors-title">🎯 Ausschlaggebende Faktoren</h2>
+        <div class="factors-grid">
+          <div class="factor-card">
+            <div class="factor-icon">🔗</div>
+            <div class="factor-text">
+              <strong>Theorie + sofortige Praxis</strong><br>
+              Lernen wird verständlicher durch direkten Transfer
+            </div>
+          </div>
+          <div class="factor-card">
+            <div class="factor-icon">👥</div>
+            <div class="factor-text">
+              <strong>Teamarbeit + Praxis</strong><br>
+              Starker Lerneffekt durch echte Projekterfahrung
+            </div>
+          </div>
+          <div class="factor-card">
+            <div class="factor-icon">🚀</div>
+            <div class="factor-text">
+              <strong>Motivation: aktiv gestalten</strong><br>
+              nicht nur studieren, sondern mitgestalten und bewegen
+            </div>
+          </div>
+          <div class="factor-card">
+            <div class="factor-icon">🎯</div>
+            <div class="factor-text">
+              <strong>Ziel: Praxisnah studieren, Verantwortung übernehmen, in echte Projekte mit eingebunden werden</strong><br>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="advantages-section">
+        <h2 class="advantages-title">✨ Konkrete Vorteile</h2>
+        <div class="advantages-list">
+          <div class="advantage-item">
+            <div class="advantage-icon">📈</div>
+            <div class="advantage-text">Berufserfahrung ab Tag 1</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">💰</div>
+            <div class="advantage-text">Gehalt während des Studiums</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">👨‍🏫</div>
+            <div class="advantage-text">Enge Betreuung durch Ausbildungsleiter</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🌐</div>
+            <div class="advantage-text">Netzwerk aufbauen</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">💪</div>
+            <div class="advantage-text">praxisnahes Lernen</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🔄</div>
+            <div class="advantage-text">Strukturierter Lernweg mit optimalen Bedingungen</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-section">
+        <div class="quote-text">
+          Ich habe mich bewusst für ein duales Studium entschieden, weil mir die Verbindung von Theorie und Praxis besonders wichtig ist. Ich lerne am besten, wenn ich das Gelernte direkt anwenden kann. Dies habe ich auch schon bei meinem SAP-Praktikum gemerkt. Dort habe ich außerdem mit dual Studierenden gesprochen und von ihren sehr positiven Erfahrungen gehört. Für mich ist entscheidend, nicht nur zu studieren, sondern schon früh aktiv mitzugestalten und Verantwortung zu übernehmen. Besonders gefällt mir, dass man schon ab dem ersten Tag Berufserfahrung sammelt und nach dem Abschluss nicht nur einen Studienabschluss, sondern auch drei Jahre praktische Erfahrung vorweisen kann.
+        </div>
+      </section>
+
+      <section class="specialization-section">
+        <h2 class="spec-title">🏛️ Warum Dresden & Dual?</h2>
+        <div class="spec-content">
+          <p><strong class="spec-highlight">Praxisnahes Studium:</strong> Enge Verbindung zwischen Hochschule und SAP-Projekten ermöglicht direkten Wissenstransfer durch abwechselnde Studien- und Praxisphasen</p>
+          <p><strong class="spec-highlight">Spezialisierungen ab dem 2. Jahr:</strong> Wählbare Schwerpunkte wie Digitale Transformation, Softwareentwicklung, IT-Sicherheit, Künstliche Intelligenz, Softwareberatung, UX-Design</p>
+          <p><strong class="spec-highlight">Echte Geschäftsprozesse:</strong> Einblicke in reale Unternehmensabläufe und die Möglichkeit, Verantwortung zu übernehmen mit Übernahmechance nach dem Studium</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tagebuch - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ECE4E5 0%, #dad5c9 100%);
+      min-height: 100vh;
+    }
+
+    .diary-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(236, 228, 229, 0.9);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(25, 43, 81, 0.15);
+    }
+    
+    .diary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #C6D0DD;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .diary-title-section {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .diary-title {
+      color: #192B51;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .diary-subtitle {
+      color: #8090A8;
+      font-size: 1rem;
+      margin: 0.5rem 0 0 0;
+      font-style: italic;
+    }
+    
+    .diary-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .view-toggle {
+      display: flex;
+      background: #C6D0DD;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .view-btn {
+      padding: 0.8rem 1.2rem;
+      border: none;
+      background: transparent;
+      color: #8090A8;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .view-btn.active {
+      background: #192B51;
+      color: white;
+    }
+    
+    .view-btn:hover:not(.active) {
+      background: rgba(25, 43, 81, 0.1);
+    }
+    
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-primary {
+      background: #192B51;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #72251F;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: #8090A8;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #C6D0DD;
+      color: #192B51;
+    }
+    
+    .search-filter-section {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 0.8rem 1rem;
+      border: 2px solid #C6D0DD;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      color: #192B51;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: #192B51;
+    }
+    
+    .filter-select {
+      padding: 0.8rem 1rem;
+      border: 2px solid #C6D0DD;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: #192B51;
+      min-width: 150px;
+    }
+    
+    .entries-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: #8090A8;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .stat-badge {
+      background: #192B51;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    /* Grid View Styles */
+    .entries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .entry-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(25, 43, 81, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .entry-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(25, 43, 81, 0.15);
+    }
+    
+    .entry-date {
+      font-size: 0.9rem;
+      color: #8090A8;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .entry-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 0.8rem;
+      line-height: 1.4;
+    }
+    
+    .entry-preview {
+      color: #666;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    
+    .entry-mood {
+      font-size: 1.5rem;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+    
+    .entry-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .action-btn {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    
+    .edit-btn {
+      background: #8090A8;
+      color: white;
+    }
+    
+    .edit-btn:hover {
+      background: #192B51;
+    }
+    
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+    }
+    
+    .delete-btn:hover {
+      background: #c82333;
+    }
+    
+    /* List View Styles */
+    .entries-list {
+      display: none;
+    }
+    
+    .entries-list.active {
+      display: block;
+    }
+    
+    .entry-list-item {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(25, 43, 81, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: all 0.2s;
+    }
+    
+    .entry-list-item:hover {
+      box-shadow: 0 4px 16px rgba(25, 43, 81, 0.15);
+      transform: translateY(-1px);
+    }
+    
+    .entry-list-content {
+      flex: 1;
+    }
+    
+    .entry-list-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 0.5rem;
+    }
+    
+    .entry-list-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: #8090A8;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+    
+    .entry-list-preview {
+      color: #666;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .entry-list-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #8090A8;
+    }
+    
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    .empty-state h3 {
+      color: #192B51;
+      margin-bottom: 1rem;
+    }
+    
+    /* Modal Styles */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #192B51;
+      margin: 0;
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #8090A8;
+      padding: 0;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s;
+    }
+    
+    .close-btn:hover {
+      background: #f5f5f5;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #C6D0DD;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      color: #192B51;
+      box-sizing: border-box;
+    }
+    
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+    
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: #192B51;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 2rem;
+    }
+    
+    .btn-cancel {
+      background: #6c757d;
+      color: white;
+    }
+    
+    .btn-cancel:hover {
+      background: #5a6268;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .diary-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .diary-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .diary-controls {
+        justify-content: center;
+      }
+      
+      .search-filter-section {
+        flex-direction: column;
+      }
+      
+      .entries-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .entry-list-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .entry-list-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <a href="index.html" class="btn btn-secondary" style="margin-bottom: 2rem; display: inline-flex;">
+      ← Zurück zum Portfolio
+    </a>
+    
+    <div class="diary-container">
+      <!-- Header Section -->
+      <div class="diary-header">
+        <div class="diary-title-section">
+          <h1 class="diary-title">📖 Tagebuch</h1>
+        </div>
+        <div class="diary-controls">
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" onclick="switchView('grid')">
+              🔲 Raster
+            </button>
+            <button class="view-btn" id="listViewBtn" onclick="switchView('list')">
+              📄 Liste
+            </button>
+          </div>
+          <button class="btn btn-primary" onclick="showNewEntryModal()">
+            ➕ Neuer Eintrag
+          </button>
+        </div>
+      </div>
+
+      <!-- Search and Filter Section -->
+      <div class="search-filter-section">
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input" 
+          placeholder="🔍 Einträge durchsuchen..."
+          oninput="filterEntries()"
+        >
+        <select id="moodFilter" class="filter-select" onchange="filterEntries()">
+          <option value="all">Alle Stimmungen</option>
+          <option value="😊">😊 Glücklich</option>
+          <option value="😔">😔 Traurig</option>
+          <option value="😴">😴 Müde</option>
+          <option value="😍">😍 Verliebt</option>
+          <option value="😤">😤 Gestresst</option>
+          <option value="🤔">🤔 Nachdenklich</option>
+          <option value="😎">😎 Entspannt</option>
+          <option value="😮">😮 Überrascht</option>
+        </select>
+        <select id="dateFilter" class="filter-select" onchange="filterEntries()">
+          <option value="all">Alle Zeiten</option>
+          <option value="today">Heute</option>
+          <option value="week">Diese Woche</option>
+          <option value="month">Dieser Monat</option>
+          <option value="year">Dieses Jahr</option>
+        </select>
+      </div>
+
+      <!-- Statistics -->
+      <div class="entries-stats">
+        <div class="stat-item">
+          <span>Einträge gesamt:</span>
+          <span class="stat-badge" id="totalEntries">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Diese Woche:</span>
+          <span class="stat-badge" id="weekEntries">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Dieser Monat:</span>
+          <span class="stat-badge" id="monthEntries">0</span>
+        </div>
+      </div>
+
+      <!-- Grid View -->
+      <div id="entriesGrid" class="entries-grid">
+        <!-- Entries will be dynamically generated here -->
+      </div>
+
+      <!-- List View -->
+      <div id="entriesList" class="entries-list">
+        <!-- Entries will be dynamically generated here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">📝</div>
+        <h3>Noch keine Einträge vorhanden</h3>
+        <p>Erstelle deinen ersten Tagebucheintrag und halte deine Gedanken fest!</p>
+        <button class="btn btn-primary" onclick="showNewEntryModal()" style="margin-top: 1rem;">
+          ✨ Ersten Eintrag erstellen
+        </button>
+      </div>
+    </div>
+
+    <!-- New/Edit Entry Modal -->
+    <div id="entryModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Neuer Tagebucheintrag</h2>
+          <button class="close-btn" onclick="closeEntryModal()">&times;</button>
+        </div>
+        <form id="entryForm" onsubmit="saveEntry(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="entryDate">Datum</label>
+              <input type="date" id="entryDate" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="entryMood">Stimmung</label>
+              <select id="entryMood" class="form-select" required>
+                <option value="">Stimmung wählen</option>
+                <option value="😊">😊 Glücklich</option>
+                <option value="😔">😔 Traurig</option>
+                <option value="😴">😴 Müde</option>
+                <option value="😍">😍 Verliebt</option>
+                <option value="😤">😤 Gestresst</option>
+                <option value="🤔">🤔 Nachdenklich</option>
+                <option value="😎">😎 Entspannt</option>
+                <option value="😮">😮 Überrascht</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="entryTitle">Titel</label>
+            <input 
+              type="text" 
+              id="entryTitle" 
+              class="form-input" 
+              placeholder="Gib deinem Eintrag einen Titel..."
+              maxlength="100"
+              required
+            >
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="entryContent">Inhalt</label>
+            <textarea 
+              id="entryContent" 
+              class="form-textarea" 
+              placeholder="Schreibe hier deine Gedanken auf..."
+              required
+            ></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-cancel" onclick="closeEntryModal()">
+              Abbrechen
+            </button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              💾 Speichern
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  
+  <script>
+    // Diary Database Class
+    class DiaryDatabase {
+      constructor() {
+        this.storageKey = 'marissa_diary_entries';
+        this.initializeDatabase();
+      }
+      
+      initializeDatabase() {
+        if (!localStorage.getItem(this.storageKey)) {
+          const sampleEntries = [
+            {
+              id: 1,
+              date: '2025-10-23',
+              title: 'Erster Tag in der neuen Schule',
+              content: 'Heute war mein erster Tag in der neuen Schule. Ich war ziemlich nervös, aber alle waren sehr freundlich zu mir. Besonders in Informatik fühle ich mich wohl - das wird definitiv mein Lieblingsfach! Die Lehrerin hat schon angedeutet, dass wir bald eigene Projekte programmieren werden.',
+              mood: '😊',
+              createdAt: new Date('2025-10-23T10:30:00').toISOString()
+            },
+            {
+              id: 2,
+              date: '2025-10-20',
+              title: 'Gedanken zum dualen Studium',
+              content: 'Ich denke immer mehr über ein duales Studium nach. Wirtschaftsinformatik bei SAP klingt wirklich spannend. Die Kombination aus Theorie und Praxis gefällt mir sehr. Muss noch mehr recherchieren und mich über die Bewerbungsfristen informieren.',
+              mood: '🤔',
+              createdAt: new Date('2025-10-20T15:45:00').toISOString()
+            },
+            {
+              id: 3,
+              date: '2025-10-18',
+              title: 'Cheerleading Training',
+              content: 'Das Training heute war anstrengend aber super! Wir haben neue Stunts geübt und ich fühle mich jeden Tag stärker und selbstbewusster. Das Team ist wie eine zweite Familie für mich geworden.',
+              mood: '😎',
+              createdAt: new Date('2025-10-18T19:20:00').toISOString()
+            }
+          ];
+          this.saveEntries(sampleEntries);
+        }
+      }
+      
+      getAllEntries() {
+        try {
+          const data = localStorage.getItem(this.storageKey);
+          return data ? JSON.parse(data) : [];
+        } catch (error) {
+          console.error('Fehler beim Laden der Einträge:', error);
+          return [];
+        }
+      }
+      
+      saveEntries(entries) {
+        try {
+          localStorage.setItem(this.storageKey, JSON.stringify(entries));
+          return true;
+        } catch (error) {
+          console.error('Fehler beim Speichern der Einträge:', error);
+          return false;
+        }
+      }
+      
+      addEntry(entry) {
+        const entries = this.getAllEntries();
+        const newEntry = {
+          id: this.getNextId(),
+          ...entry,
+          createdAt: new Date().toISOString()
+        };
+        entries.push(newEntry);
+        return this.saveEntries(entries) ? newEntry : null;
+      }
+      
+      updateEntry(id, updates) {
+        const entries = this.getAllEntries();
+        const entryIndex = entries.findIndex(e => e.id === id);
+        if (entryIndex !== -1) {
+          entries[entryIndex] = { ...entries[entryIndex], ...updates };
+          return this.saveEntries(entries);
+        }
+        return false;
+      }
+      
+      deleteEntry(id) {
+        const entries = this.getAllEntries();
+        const filteredEntries = entries.filter(entry => entry.id !== id);
+        return this.saveEntries(filteredEntries);
+      }
+      
+      getEntryById(id) {
+        const entries = this.getAllEntries();
+        return entries.find(entry => entry.id === id);
+      }
+      
+      getNextId() {
+        const entries = this.getAllEntries();
+        return entries.length > 0 ? Math.max(...entries.map(e => e.id)) + 1 : 1;
+      }
+    }
+    
+    // Global Variables
+    const diaryDB = new DiaryDatabase();
+    let currentView = 'grid';
+    let editingEntryId = null;
+    let filteredEntries = [];
+    
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set today's date as default
+      document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+      
+      // Load and display entries
+      updateDisplay();
+    });
+    
+    // View Functions
+    function switchView(view) {
+      currentView = view;
+      
+      // Update button states
+      document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+      document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+      
+      // Show/hide appropriate view
+      document.getElementById('entriesGrid').style.display = view === 'grid' ? 'grid' : 'none';
+      document.getElementById('entriesList').classList.toggle('active', view === 'list');
+      
+      updateDisplay();
+    }
+    
+    // Entry Management
+    function showNewEntryModal() {
+      editingEntryId = null;
+      document.getElementById('modalTitle').textContent = 'Neuer Tagebucheintrag';
+      document.getElementById('saveBtn').innerHTML = '💾 Speichern';
+      document.getElementById('entryForm').reset();
+      document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('entryModal').classList.add('active');
+      document.getElementById('entryTitle').focus();
+    }
+    
+    function editEntry(id) {
+      const entry = diaryDB.getEntryById(id);
+      if (!entry) return;
+      
+      editingEntryId = id;
+      document.getElementById('modalTitle').textContent = 'Eintrag bearbeiten';
+      document.getElementById('saveBtn').innerHTML = '💾 Änderungen speichern';
+      
+      document.getElementById('entryDate').value = entry.date;
+      document.getElementById('entryTitle').value = entry.title;
+      document.getElementById('entryContent').value = entry.content;
+      document.getElementById('entryMood').value = entry.mood;
+      
+      document.getElementById('entryModal').classList.add('active');
+    }
+    
+    function closeEntryModal() {
+      document.getElementById('entryModal').classList.remove('active');
+      editingEntryId = null;
+    }
+    
+    function saveEntry(event) {
+      event.preventDefault();
+      
+      const entryData = {
+        date: document.getElementById('entryDate').value,
+        title: document.getElementById('entryTitle').value.trim(),
+        content: document.getElementById('entryContent').value.trim(),
+        mood: document.getElementById('entryMood').value
+      };
+      
+      if (!entryData.title || !entryData.content || !entryData.mood) {
+        alert('Bitte fülle alle Felder aus!');
+        return;
+      }
+      
+      let success = false;
+      if (editingEntryId) {
+        success = diaryDB.updateEntry(editingEntryId, entryData);
+        if (success) showNotification('✅ Eintrag erfolgreich bearbeitet!', 'success');
+      } else {
+        const newEntry = diaryDB.addEntry(entryData);
+        success = newEntry !== null;
+        if (success) showNotification('✅ Neuer Eintrag erfolgreich erstellt!', 'success');
+      }
+      
+      if (success) {
+        closeEntryModal();
+        updateDisplay();
+      } else {
+        showNotification('❌ Fehler beim Speichern des Eintrags!', 'error');
+      }
+    }
+    
+    function deleteEntry(id) {
+      const entry = diaryDB.getEntryById(id);
+      if (!entry) return;
+      
+      if (confirm(`Möchtest du den Eintrag "${entry.title}" wirklich löschen?`)) {
+        if (diaryDB.deleteEntry(id)) {
+          showNotification('🗑️ Eintrag erfolgreich gelöscht!', 'success');
+          updateDisplay();
+        } else {
+          showNotification('❌ Fehler beim Löschen des Eintrags!', 'error');
+        }
+      }
+    }
+    
+    // Display Functions
+    function updateDisplay() {
+      filterEntries();
+      updateStatistics();
+    }
+    
+    function filterEntries() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const moodFilter = document.getElementById('moodFilter').value;
+      const dateFilter = document.getElementById('dateFilter').value;
+      
+      let entries = diaryDB.getAllEntries();
+      
+      // Apply filters
+      if (searchTerm) {
+        entries = entries.filter(entry => 
+          entry.title.toLowerCase().includes(searchTerm) ||
+          entry.content.toLowerCase().includes(searchTerm)
+        );
+      }
+      
+      if (moodFilter !== 'all') {
+        entries = entries.filter(entry => entry.mood === moodFilter);
+      }
+      
+      if (dateFilter !== 'all') {
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        
+        entries = entries.filter(entry => {
+          const entryDate = new Date(entry.date);
+          
+          switch (dateFilter) {
+            case 'today':
+              return entryDate >= today;
+            case 'week':
+              const weekAgo = new Date(today);
+              weekAgo.setDate(weekAgo.getDate() - 7);
+              return entryDate >= weekAgo;
+            case 'month':
+              const monthAgo = new Date(today);
+              monthAgo.setMonth(monthAgo.getMonth() - 1);
+              return entryDate >= monthAgo;
+            case 'year':
+              const yearAgo = new Date(today);
+              yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+              return entryDate >= yearAgo;
+            default:
+              return true;
+          }
+        });
+      }
+      
+      // Sort by date (newest first)
+      entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      filteredEntries = entries;
+      renderEntries();
+    }
+    
+    function renderEntries() {
+      const gridContainer = document.getElementById('entriesGrid');
+      const listContainer = document.getElementById('entriesList');
+      const emptyState = document.getElementById('emptyState');
+      
+      if (filteredEntries.length === 0) {
+        gridContainer.innerHTML = '';
+        listContainer.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+      
+      emptyState.style.display = 'none';
+      
+      // Render Grid View
+      gridContainer.innerHTML = filteredEntries.map(entry => `
+        <div class="entry-card" onclick="editEntry(${entry.id})">
+          <div class="entry-mood">${entry.mood}</div>
+          <div class="entry-date">${formatDate(entry.date)}</div>
+          <h3 class="entry-title">${entry.title}</h3>
+          <p class="entry-preview">${entry.content}</p>
+          <div class="entry-actions" onclick="event.stopPropagation()">
+            <button class="action-btn edit-btn" onclick="editEntry(${entry.id})">
+              ✏️ Bearbeiten
+            </button>
+            <button class="action-btn delete-btn" onclick="deleteEntry(${entry.id})">
+              🗑️ Löschen
+            </button>
+          </div>
+        </div>
+      `).join('');
+      
+      // Render List View
+      listContainer.innerHTML = filteredEntries.map(entry => `
+        <div class="entry-list-item">
+          <div class="entry-list-content" onclick="editEntry(${entry.id})" style="cursor: pointer;">
+            <h3 class="entry-list-title">${entry.title}</h3>
+            <div class="entry-list-meta">
+              <span>${formatDate(entry.date)}</span>
+              <span>${entry.mood}</span>
+              <span>${entry.content.length} Zeichen</span>
+            </div>
+            <p class="entry-list-preview">${entry.content}</p>
+          </div>
+          <div class="entry-list-actions">
+            <button class="action-btn edit-btn" onclick="editEntry(${entry.id})">
+              ✏️ Bearbeiten
+            </button>
+            <button class="action-btn delete-btn" onclick="deleteEntry(${entry.id})">
+              🗑️ Löschen
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function updateStatistics() {
+      const allEntries = diaryDB.getAllEntries();
+      const now = new Date();
+      
+      // Week calculation
+      const weekAgo = new Date(now);
+      weekAgo.setDate(weekAgo.getDate() - 7);
+      const weekEntries = allEntries.filter(entry => new Date(entry.date) >= weekAgo);
+      
+      // Month calculation
+      const monthAgo = new Date(now);
+      monthAgo.setMonth(monthAgo.getMonth() - 1);
+      const monthEntries = allEntries.filter(entry => new Date(entry.date) >= monthAgo);
+      
+      document.getElementById('totalEntries').textContent = allEntries.length;
+      document.getElementById('weekEntries').textContent = weekEntries.length;
+      document.getElementById('monthEntries').textContent = monthEntries.length;
+    }
+    
+    // Utility Functions
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffTime = Math.abs(now - date);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 1) return 'Heute';
+      if (diffDays === 2) return 'Gestern';
+      if (diffDays <= 7) return `Vor ${diffDays - 1} Tagen`;
+      
+      return date.toLocaleDateString('de-DE', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+    }
+    
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        background: ${type === 'success' ? '#28a745' : '#dc3545'};
+        color: white;
+        border-radius: 8px;
+        z-index: 10000;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        animation: slideIn 0.3s ease-out;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in forwards';
+        setTimeout(() => {
+          if (notification.parentNode) {
+            document.body.removeChild(notification);
+          }
+        }, 300);
+      }, 3000);
+    }
+    
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeEntryModal();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+        e.preventDefault();
+        showNewEntryModal();
+      }
+    });
+    
+    // Add CSS for animations
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

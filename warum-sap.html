@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Warum SAP? - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .sap-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #ECE4E5 0%, #dad5c9 100%);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(25, 43, 81, 0.15);
+    }
+
+    .sap-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .sap-title {
+      color: #192B51;
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .sap-subtitle {
+      color: #72251F;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .experience-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .experience-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .experience-item {
+      background: #ECE4E5;
+      padding: 1.2rem;
+      border-radius: 8px;
+      border-left: 4px solid #72251F;
+    }
+
+    .experience-item h4 {
+      color: #192B51;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .experience-item p {
+      color: #333;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .highlight-section {
+      background: linear-gradient(135deg, #72251F, #8B2F23);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-section::before {
+      content: '💼';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 6rem;
+      opacity: 0.1;
+    }
+
+    .highlight-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .impressions-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .impressions-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .impression-item {
+      background: #C6D0DD;
+      padding: 1.2rem;
+      border-radius: 8px;
+      border-left: 4px solid #8090A8;
+    }
+
+    .dresden-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .dresden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .dresden-card {
+      background: #ECE4E5;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .dresden-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dresden-title {
+      color: #192B51;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .dresden-desc {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 2rem;
+      transition: background 0.2s;
+    }
+
+    .back-button:hover {
+      background: #6A7A94;
+    }
+
+    .spec-highlight {
+      color: #72251F;
+      font-weight: 600;
+    }
+
+    .conclusion-section {
+      background: #C6D0DD;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .conclusion-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .conclusion-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #192B51;
+      margin: 0;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .sap-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .sap-title {
+        font-size: 2.2rem;
+      }
+
+      .dresden-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="sap-container">
+      <div class="sap-header">
+        <h1 class="sap-title">💙 Warum SAP?</h1>
+        <p class="sap-subtitle">Praktikumserfahrung und überzeugende Unternehmenskultur</p>
+      </div>
+
+      <section class="experience-section">
+        <h2 class="section-title">🎯 Praktische Erfahrung</h2>
+        <div class="experience-grid">
+          <div class="experience-item">
+            <h4>Sommerpraktikum 2025 Berlin/Potsdam</h4>
+            <p>Entwicklung kleiner Programme, Einführung in Design Thinking und Austausch mit langjährigen Mitarbeitern</p>
+          </div>
+          <div class="experience-item">
+            <h4>Workshops & Einblicke</h4>
+            <p>Umfassende Workshops zur Unternehmensstruktur und der globalen Rolle von SAP in der Wirtschaft</p>
+          </div>
+          <div class="experience-item">
+            <h4>Teamwork & Kultur</h4>
+            <p>Besonders beeindruckt von der kreativen Teamarbeit, offenen Kultur (Duzen) und jungen Menschen auf Augenhöhe</p>
+          </div>
+          <div class="experience-item">
+            <h4>Empfehlungen von Studierenden</h4>
+            <p>Dual Studierende haben mir das duale Studium bei SAP ans Herz gelegt und ich war selber sehr beeindruckt vom gesamten Praktikum</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlight-section">
+        <div class="highlight-content">
+          <h2>Warum SAP als Arbeitgeber?</h2>
+          <p><strong>SAP ist Europas wertvollstes Technologieunternehmen</strong> und global führend in ERP, Cloud, KI und Datenanalyse. SAP steht für Innovation, Diversität, Nachhaltigkeit und die Förderung junger Talente. Der Teamspirit und der offene Austausch passen perfekt zu meiner Arbeitsweise und meinen Werten.</p>
+        </div>
+      </section>
+
+      <section class="impressions-section">
+        <h2 class="section-title">💡 Persönliche Eindrücke</h2>
+        <div class="impressions-list">
+          <div class="impression-item">
+            <h4>Stuzubi-Messe Leipzig</h4>
+            <p>Vortrag von René Wohllebe lieferte spannende Insights in die SAP-Kultur und die Möglichkeiten für junge Talente</p>
+          </div>
+          <div class="impression-item">
+            <h4>Authentische Kommunikation</h4>
+            <p>Gespräche mit dual Studierenden, Social Media Präsenz und Website vermitteln einen authentischen Eindruck, dass Innovation und Teamwork wirklich gelebt werden</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="conclusion-section">
+        <div class="conclusion-content">
+          <p style="text-align: center;"><strong>SAP bietet mir die ideale Kombination aus Innovation, Teamwork und persönlicher Entwicklung.</strong> Die Erfahrungen aus dem Praktikum und die authentischen Eindrücke bestärken mich in meiner Entscheidung für ein duales Studium bei SAP.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Marissa Balzuweit - Portfolio</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="#bildungsweg">Bildungsweg</a>
+          <a href="#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section id="ueber-mich">
+      <h2>Über mich</h2>
+      <p>Hallo! Ich bin Marissa Balzuweit, 17 Jahre alt, und besuche die 12. Klasse des Goethe-Gymnasiums in Leipzig. Momentan arbeite ich auf mein Abitur hin und plane danach, Wirtschaftsinformatik zu studieren, da mich die Verbindung von Technik und Wirtschaft besonders interessiert.</p>
+      <p>In meiner Freizeit bin ich seit über fünf Jahren im Cheerleading aktiv. Dabei habe ich gelernt, wie wichtig Teamarbeit, Ausdauer und Zuverlässigkeit sind. Außerdem programmiere ich gern und lese in meiner freien Zeit.</p>
+    </section>
+    <section id="projekte">
+      <h2>Projekte</h2>
+      <div id="projekte-list"></div>
+    </section>
+
+    <section id="bildungsweg">
+      <div class="timeline">
+        <div class="timeline-header">
+          <h2>Bildungsweg</h2>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <div class="timeline-date">seit August 2024</div>
+          </div>
+          <div class="timeline-step">1</div>
+          <div class="timeline-right">
+            <div class="timeline-content">
+              <strong>Goethe-Gymnasium der Stadt Leipzig</strong>
+              <p>Leistungskurse: Englisch, Deutsch<br>angestrebter Abschluss: Abitur 2026<br>aktueller Notenschnitt: 2,5</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <div class="timeline-date">August 2018 bis Juni 2024</div>
+          </div>
+          <div class="timeline-step">2</div>
+          <div class="timeline-right">
+            <div class="timeline-content">
+              <strong>Friedrich-Schiller-Gymnasium Leipzig</strong>
+              <p>Realschulabschluss<br>Abschlussnote: 2,7</p>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-row">
+          <div class="timeline-left">
+            <div class="timeline-date">August 2014 bis Juni 2018</div>
+          </div>
+          <div class="timeline-step">3</div>
+          <div class="timeline-right">
+            <div class="timeline-content">
+              <strong>Karl-Liebknecht-Schule Leipzig</strong>
+              <p>Grundschulabschluss</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="berufserfahrung">
+      <div class="berufserfahrung-card">
+        <h2>Berufserfahrung</h2>
+        
+        <div class="experience-item">
+          <div class="experience-title">Aushilfe im Event-, Gastronomie- und Einzelhandelsbereich</div>
+          <div class="experience-company">Blaumond GmbH, Leipzig und Umgebung | seit Oktober 2025</div>
+          <ul class="experience-details">
+            <li>Servicetätigkeiten, Einlasskontrolle und Warenverräumung</li>
+            <li>Unterstützung bei Events, in der Gastronomie, im Promotion- und Einzelhandelsbereich</li>
+            <li>Stärkung von Kommunikations-, Team- und Kundenservicefähigkeiten</li>
+          </ul>
+        </div>
+        
+        <div class="experience-item">
+          <div class="experience-title">Sommerpraktikum</div>
+          <div class="experience-company">SAP Berlin-Potsdam | 29.07. bis 01.08.2025</div>
+          <ul class="experience-details">
+            <li>Überblick über die Produkte, die Marktstellung und die Unternehmenskultur von SAP erlangt</li>
+            <li>Programmieren mit Python</li>
+            <li>HTML/CSS</li>
+            <li>Design Thinking</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="kontakt-card">
+        <h2>Kontakt</h2>
+        <p>Email: <a href="mailto:marissabalzuweit.ak2026@gmail.com">marissabalzuweit.ak2026@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">Marissa Balzuweit</a></p>
+        <p>GitHub: <a href="https://github.com/marissabzwt" target="_blank">marissabzwt</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>

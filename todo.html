@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ToDo Liste - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .todo-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #dad5c9;
+      border-radius: 12px;
+    }
+    
+    .todo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    
+    .todo-stats {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .stat-badge {
+      background: #5b86ae;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .search-filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .search-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 0.8rem;
+      border: 2px solid #cf9e76;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #5b86ae;
+    }
+    
+    .filter-select {
+      padding: 0.8rem;
+      border: 2px solid #cf9e76;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      color: #5b86ae;
+      background: white;
+      min-width: 120px;
+    }
+    
+    .todo-input-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .input-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .todo-input {
+      flex: 1;
+      min-width: 250px;
+      padding: 0.8rem;
+      border: 2px solid #cf9e76;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #5b86ae;
+    }
+    
+    .input-small {
+      min-width: 150px;
+      padding: 0.8rem;
+      border: 2px solid #cf9e76;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      color: #5b86ae;
+      background: white;
+    }
+    
+    .todo-button {
+      background: #cf9e76;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    
+    .todo-button:hover {
+      background: #d24e35;
+    }
+    
+    .categories-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .category-column {
+      background: white;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .category-title {
+      font-weight: 600;
+      color: #5b86ae;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .category-count {
+      background: #cf9e76;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+    
+    .todo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      min-height: 50px;
+    }
+    
+    .todo-item {
+      background: #f8f9fa;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border-radius: 6px;
+      border-left: 4px solid #cf9e76;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+      position: relative;
+    }
+    
+    .todo-item:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transform: translateY(-1px);
+    }
+    
+    .todo-item.completed {
+      opacity: 0.6;
+      background: #e9ecef;
+    }
+    
+    .todo-item.high-priority {
+      border-left-color: #d24e35;
+    }
+    
+    .todo-item.medium-priority {
+      border-left-color: #ffc107;
+    }
+    
+    .todo-item.low-priority {
+      border-left-color: #28a745;
+    }
+    
+    .todo-item.overdue {
+      background: #fff5f5;
+      border-left-color: #d24e35;
+    }
+    
+    .todo-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .todo-main {
+      flex: 1;
+    }
+    
+    .todo-title {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 0.3rem;
+      word-break: break-word;
+    }
+    
+    .todo-title.completed {
+      text-decoration: line-through;
+      color: #666;
+    }
+    
+    .todo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+    
+    .priority-badge {
+      padding: 0.1rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .priority-high {
+      background: #d24e35;
+      color: white;
+    }
+    
+    .priority-medium {
+      background: #ffc107;
+      color: #333;
+    }
+    
+    .priority-low {
+      background: #28a745;
+      color: white;
+    }
+    
+    .due-date {
+      background: #5b86ae;
+      color: white;
+      padding: 0.1rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.7rem;
+    }
+    
+    .due-date.overdue {
+      background: #d24e35;
+    }
+    
+    .due-date.today {
+      background: #ffc107;
+      color: #333;
+    }
+    
+    .todo-notes {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+    
+    .todo-actions {
+      display: flex;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+    
+    .action-btn {
+      padding: 0.3rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .complete-btn {
+      background: #28a745;
+      color: white;
+    }
+    
+    .edit-btn {
+      background: #cf9e76;
+      color: white;
+    }
+    
+    .delete-btn {
+      background: #d24e35;
+      color: white;
+    }
+    
+    .action-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .edit-dialog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .edit-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .edit-form label {
+      font-weight: 600;
+      color: #5b86ae;
+      margin-bottom: 0.3rem;
+    }
+    
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #d24e35;
+      color: white;
+      border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      font-size: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .empty-category {
+      text-align: center;
+      color: #999;
+      font-style: italic;
+      padding: 2rem;
+    }
+    
+    @media (max-width: 768px) {
+      .categories-section {
+        grid-template-columns: 1fr;
+      }
+      
+      .search-filter-bar {
+        flex-direction: column;
+      }
+      
+      .input-row {
+        flex-direction: column;
+      }
+      
+      .todo-content {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .todo-actions {
+        align-self: flex-end;
+      }
+    }
+    
+    .back-button {
+      background: #5b86ae;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .back-button:hover {
+      background: #4a7396;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="todo-container">
+      <div class="todo-header">
+        <div>
+          <h2>📝 ToDo Liste</h2>
+        </div>
+        <div class="todo-stats">
+          <div class="stat-item">
+            <span>Gesamt:</span>
+            <span class="stat-badge" id="totalTasks">0</span>
+          </div>
+          <div class="stat-item">
+            <span>Offen:</span>
+            <span class="stat-badge" id="openTasks">0</span>
+          </div>
+          <div class="stat-item">
+            <span>Überfällig:</span>
+            <span class="stat-badge" id="overdueTasks">0</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="search-filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Aufgaben durchsuchen...">
+        <select id="categoryFilter" class="filter-select">
+          <option value="all">Alle Kategorien</option>
+          <option value="studium">📚 Studium</option>
+          <option value="bewerbung">💼 Bewerbung</option>
+          <option value="personal">👤 Persönlich</option>
+          <option value="haushalt">🏠 Haushalt</option>
+          <option value="hobby">🎨 Hobby</option>
+        </select>
+        <select id="priorityFilter" class="filter-select">
+          <option value="all">Alle Prioritäten</option>
+          <option value="high">🔴 Hoch</option>
+          <option value="medium">🟡 Mittel</option>
+          <option value="low">🟢 Niedrig</option>
+        </select>
+        <select id="statusFilter" class="filter-select">
+          <option value="all">Alle Status</option>
+          <option value="pending">⏳ Ausstehend</option>
+          <option value="completed">✅ Erledigt</option>
+          <option value="overdue">⚠️ Überfällig</option>
+        </select>
+      </div>
+      
+      <div class="todo-input-section">
+        <div class="input-row">
+          <input type="text" id="todoInput" class="todo-input" placeholder="✨ Neue Aufgabe eingeben..." maxlength="200">
+          <select id="categoryInput" class="input-small">
+            <option value="studium">📚 Studium</option>
+            <option value="bewerbung">💼 Bewerbung</option>
+            <option value="personal">👤 Persönlich</option>
+            <option value="haushalt">🏠 Haushalt</option>
+            <option value="hobby">🎨 Hobby</option>
+          </select>
+          <select id="priorityInput" class="input-small">
+            <option value="medium">🟡 Mittel</option>
+            <option value="high">🔴 Hoch</option>
+            <option value="low">🟢 Niedrig</option>
+          </select>
+        </div>
+        <div class="input-row">
+          <input type="date" id="dueDateInput" class="input-small" title="Fälligkeitsdatum">
+          <input type="time" id="dueTimeInput" class="input-small" title="Fälligkeitszeit">
+          <input type="text" id="notesInput" class="todo-input" placeholder="📝 Notizen (optional)..." maxlength="300">
+          <button onclick="addTodo()" class="todo-button">➕ Hinzufügen</button>
+        </div>
+      </div>
+      
+      <div class="categories-section" id="categoriesSection">
+        <!-- Kategorien werden dynamisch generiert -->
+      </div>
+    </div>
+
+    <!-- Edit Dialog -->
+    <div id="editDialog" class="edit-dialog">
+      <div class="edit-content">
+        <h3>📝 Aufgabe bearbeiten</h3>
+        <form class="edit-form" onsubmit="saveEditedTodo(event)">
+          <div>
+            <label for="editTitle">Aufgabe:</label>
+            <input type="text" id="editTitle" class="todo-input" required maxlength="200">
+          </div>
+          <div>
+            <label for="editCategory">Kategorie:</label>
+            <select id="editCategory" class="input-small" required>
+              <option value="studium">📚 Studium</option>
+              <option value="bewerbung">💼 Bewerbung</option>
+              <option value="personal">👤 Persönlich</option>
+              <option value="haushalt">🏠 Haushalt</option>
+              <option value="hobby">🎨 Hobby</option>
+            </select>
+          </div>
+          <div>
+            <label for="editPriority">Priorität:</label>
+            <select id="editPriority" class="input-small" required>
+              <option value="high">🔴 Hoch</option>
+              <option value="medium">🟡 Mittel</option>
+              <option value="low">🟢 Niedrig</option>
+            </select>
+          </div>
+          <div>
+            <label for="editDueDate">Fälligkeitsdatum:</label>
+            <input type="date" id="editDueDate" class="input-small">
+          </div>
+          <div>
+            <label for="editDueTime">Fälligkeitszeit:</label>
+            <input type="time" id="editDueTime" class="input-small">
+          </div>
+          <div>
+            <label for="editNotes">Notizen:</label>
+            <textarea id="editNotes" class="todo-input" rows="3" maxlength="300"></textarea>
+          </div>
+          <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="button" onclick="closeEditDialog()" class="todo-button" style="background: #666;">Abbrechen</button>
+            <button type="submit" class="todo-button">💾 Speichern</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  
+  <script>
+    // ToDo Database
+    class TodoDatabase {
+      constructor() {
+        this.storageKey = 'marissa_todos';
+        this.initializeDatabase();
+      }
+      
+      initializeDatabase() {
+        if (!localStorage.getItem(this.storageKey)) {
+          const initialData = [
+            {
+              id: 1,
+              title: 'Bewerbungen für duales Studium vorbereiten',
+              category: 'bewerbung',
+              priority: 'high',
+              completed: false,
+              dueDate: '2025-11-15',
+              dueTime: '18:00',
+              notes: 'SAP, Microsoft und weitere Unternehmen recherchieren',
+              createdAt: '2025-10-20',
+              completedAt: null
+            },
+            {
+              id: 2,
+              title: 'Portfolio-Website finalisieren',
+              category: 'studium',
+              priority: 'high',
+              completed: false,
+              dueDate: '2025-10-25',
+              dueTime: '12:00',
+              notes: 'Alle Projekte dokumentieren und Design optimieren',
+              createdAt: '2025-10-19',
+              completedAt: null
+            },
+            {
+              id: 3,
+              title: 'Mathematik-Klausur lernen',
+              category: 'studium',
+              priority: 'medium',
+              completed: false,
+              dueDate: '2025-10-30',
+              dueTime: null,
+              notes: 'Kapitel 12-15 wiederholen',
+              createdAt: '2025-10-18',
+              completedAt: null
+            },
+            {
+              id: 4,
+              title: 'Cheerleading Training',
+              category: 'hobby',
+              priority: 'low',
+              completed: true,
+              dueDate: null,
+              dueTime: null,
+              notes: 'Neue Choreographie üben',
+              createdAt: '2025-10-17',
+              completedAt: '2025-10-21'
+            },
+            {
+              id: 5,
+              title: 'Zimmer aufräumen',
+              category: 'haushalt',
+              priority: 'low',
+              completed: false,
+              dueDate: '2025-10-22',
+              dueTime: null,
+              notes: '',
+              createdAt: '2025-10-21',
+              completedAt: null
+            }
+          ];
+          this.saveTodos(initialData);
+        }
+      }
+      
+      getAllTodos() {
+        try {
+          const data = localStorage.getItem(this.storageKey);
+          return data ? JSON.parse(data) : [];
+        } catch (error) {
+          console.error('Fehler beim Laden der Daten:', error);
+          return [];
+        }
+      }
+      
+      saveTodos(todos) {
+        try {
+          localStorage.setItem(this.storageKey, JSON.stringify(todos));
+          return true;
+        } catch (error) {
+          console.error('Fehler beim Speichern der Daten:', error);
+          return false;
+        }
+      }
+      
+      addTodo(title, category, priority, dueDate, dueTime, notes) {
+        const todos = this.getAllTodos();
+        const newTodo = {
+          id: this.getNextId(),
+          title: title,
+          category: category,
+          priority: priority,
+          completed: false,
+          dueDate: dueDate || null,
+          dueTime: dueTime || null,
+          notes: notes || '',
+          createdAt: new Date().toISOString().split('T')[0],
+          completedAt: null
+        };
+        todos.push(newTodo);
+        return this.saveTodos(todos);
+      }
+      
+      updateTodo(id, updates) {
+        const todos = this.getAllTodos();
+        const todoIndex = todos.findIndex(t => t.id === id);
+        if (todoIndex !== -1) {
+          todos[todoIndex] = { ...todos[todoIndex], ...updates };
+          return this.saveTodos(todos);
+        }
+        return false;
+      }
+      
+      deleteTodo(id) {
+        const todos = this.getAllTodos();
+        const filteredTodos = todos.filter(todo => todo.id !== id);
+        return this.saveTodos(filteredTodos);
+      }
+      
+      getTodoById(id) {
+        const todos = this.getAllTodos();
+        return todos.find(todo => todo.id === id);
+      }
+      
+      getNextId() {
+        const todos = this.getAllTodos();
+        return todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
+      }
+    }
+    
+    // Initialize database and variables
+    const todoDB = new TodoDatabase();
+    let editingTodoId = null;
+    let currentFilters = {
+      search: '',
+      category: 'all',
+      priority: 'all',
+      status: 'all'
+    };
+    
+    // Category configuration
+    const categories = {
+      studium: { name: '📚 Studium', color: '#5b86ae' },
+      bewerbung: { name: '💼 Bewerbung', color: '#d24e35' },
+      personal: { name: '👤 Persönlich', color: '#cf9e76' },
+      haushalt: { name: '🏠 Haushalt', color: '#28a745' },
+      hobby: { name: '🎨 Hobby', color: '#6f42c1' }
+    };
+    
+    // Priority configuration
+    const priorities = {
+      high: { name: '🔴 Hoch', class: 'priority-high' },
+      medium: { name: '🟡 Mittel', class: 'priority-medium' },
+      low: { name: '🟢 Niedrig', class: 'priority-low' }
+    };
+    
+    // Main functions
+    function addTodo() {
+      const title = document.getElementById('todoInput').value.trim();
+      const category = document.getElementById('categoryInput').value;
+      const priority = document.getElementById('priorityInput').value;
+      const dueDate = document.getElementById('dueDateInput').value;
+      const dueTime = document.getElementById('dueTimeInput').value;
+      const notes = document.getElementById('notesInput').value.trim();
+      
+      if (title === '') {
+        alert('Bitte gib eine Aufgabe ein!');
+        return;
+      }
+      
+      if (todoDB.addTodo(title, category, priority, dueDate, dueTime, notes)) {
+        // Clear form
+        document.getElementById('todoInput').value = '';
+        document.getElementById('dueDateInput').value = '';
+        document.getElementById('dueTimeInput').value = '';
+        document.getElementById('notesInput').value = '';
+        document.getElementById('categoryInput').value = 'studium';
+        document.getElementById('priorityInput').value = 'medium';
+        
+        updateDisplay();
+        showNotification('✅ Aufgabe erfolgreich hinzugefügt!', 'success');
+      } else {
+        showNotification('❌ Fehler beim Speichern der Aufgabe!', 'error');
+      }
+    }
+    
+    function deleteTodo(id) {
+      if (confirm('Möchtest du diese Aufgabe wirklich löschen?')) {
+        if (todoDB.deleteTodo(id)) {
+          updateDisplay();
+          showNotification('🗑️ Aufgabe erfolgreich gelöscht!', 'success');
+        } else {
+          showNotification('❌ Fehler beim Löschen der Aufgabe!', 'error');
+        }
+      }
+    }
+    
+    function toggleComplete(id) {
+      const todo = todoDB.getTodoById(id);
+      if (todo) {
+        const updates = {
+          completed: !todo.completed,
+          completedAt: !todo.completed ? new Date().toISOString().split('T')[0] : null
+        };
+        
+        if (todoDB.updateTodo(id, updates)) {
+          updateDisplay();
+          const message = updates.completed ? '✅ Aufgabe als erledigt markiert!' : '↩️ Aufgabe wieder geöffnet!';
+          showNotification(message, 'success');
+        }
+      }
+    }
+    
+    function editTodo(id) {
+      const todo = todoDB.getTodoById(id);
+      if (!todo) {
+        showNotification('❌ Aufgabe nicht gefunden!', 'error');
+        return;
+      }
+      
+      editingTodoId = id;
+      
+      // Fill form with current values
+      document.getElementById('editTitle').value = todo.title;
+      document.getElementById('editCategory').value = todo.category;
+      document.getElementById('editPriority').value = todo.priority;
+      document.getElementById('editDueDate').value = todo.dueDate || '';
+      document.getElementById('editDueTime').value = todo.dueTime || '';
+      document.getElementById('editNotes').value = todo.notes || '';
+      
+      // Show dialog
+      document.getElementById('editDialog').style.display = 'flex';
+    }
+    
+    function closeEditDialog() {
+      document.getElementById('editDialog').style.display = 'none';
+      editingTodoId = null;
+    }
+    
+    function saveEditedTodo(event) {
+      event.preventDefault();
+      
+      if (editingTodoId === null) {
+        showNotification('❌ Keine Aufgabe zum Bearbeiten ausgewählt!', 'error');
+        return;
+      }
+      
+      const updates = {
+        title: document.getElementById('editTitle').value.trim(),
+        category: document.getElementById('editCategory').value,
+        priority: document.getElementById('editPriority').value,
+        dueDate: document.getElementById('editDueDate').value || null,
+        dueTime: document.getElementById('editDueTime').value || null,
+        notes: document.getElementById('editNotes').value.trim()
+      };
+      
+      if (updates.title === '') {
+        showNotification('❌ Bitte gib einen Titel ein!', 'error');
+        return;
+      }
+      
+      if (todoDB.updateTodo(editingTodoId, updates)) {
+        updateDisplay();
+        closeEditDialog();
+        showNotification('💾 Aufgabe erfolgreich bearbeitet!', 'success');
+      } else {
+        showNotification('❌ Fehler beim Speichern der Änderungen!', 'error');
+      }
+    }
+    
+    function updateDisplay() {
+      updateStats();
+      updateCategories();
+    }
+    
+    function updateStats() {
+      const todos = getFilteredTodos();
+      const totalTasks = todos.length;
+      const openTasks = todos.filter(t => !t.completed).length;
+      const overdueTasks = todos.filter(t => !t.completed && isOverdue(t)).length;
+      
+      document.getElementById('totalTasks').textContent = totalTasks;
+      document.getElementById('openTasks').textContent = openTasks;
+      document.getElementById('overdueTasks').textContent = overdueTasks;
+    }
+    
+    function updateCategories() {
+      const categoriesSection = document.getElementById('categoriesSection');
+      const todos = getFilteredTodos();
+      
+      // Group todos by category
+      const todosByCategory = {};
+      Object.keys(categories).forEach(cat => {
+        todosByCategory[cat] = todos.filter(t => t.category === cat);
+      });
+      
+      // Generate HTML for each category
+      const categoriesHTML = Object.keys(categories).map(categoryKey => {
+        const categoryTodos = todosByCategory[categoryKey];
+        const categoryInfo = categories[categoryKey];
+        
+        if (currentFilters.category !== 'all' && currentFilters.category !== categoryKey) {
+          return '';
+        }
+        
+        return `
+          <div class="category-column">
+            <div class="category-header">
+              <div class="category-title">
+                ${categoryInfo.name}
+              </div>
+              <div class="category-count">${categoryTodos.length}</div>
+            </div>
+            <ul class="todo-list">
+              ${categoryTodos.length === 0 ? 
+                '<div class="empty-category">Keine Aufgaben in dieser Kategorie</div>' :
+                categoryTodos.map(todo => generateTodoHTML(todo)).join('')
+              }
+            </ul>
+          </div>
+        `;
+      }).filter(html => html !== '').join('');
+      
+      categoriesSection.innerHTML = categoriesHTML;
+    }
+    
+    function generateTodoHTML(todo) {
+      const priorityClass = `${todo.priority}-priority`;
+      const overdueClass = !todo.completed && isOverdue(todo) ? 'overdue' : '';
+      const completedClass = todo.completed ? 'completed' : '';
+      
+      const dueDateInfo = formatDueDate(todo);
+      const priorityBadge = `<span class="priority-badge ${priorities[todo.priority].class}">${priorities[todo.priority].name}</span>`;
+      
+      return `
+        <li class="todo-item ${priorityClass} ${overdueClass} ${completedClass}" data-id="${todo.id}">
+          ${!todo.completed && isOverdue(todo) ? '<div class="notification-badge"></div>' : ''}
+          <div class="todo-content">
+            <div class="todo-main">
+              <div class="todo-title ${todo.completed ? 'completed' : ''}">${todo.title}</div>
+              <div class="todo-meta">
+                ${priorityBadge}
+                ${dueDateInfo}
+              </div>
+              ${todo.notes ? `<div class="todo-notes">${todo.notes}</div>` : ''}
+            </div>
+            <div class="todo-actions">
+              <button class="action-btn complete-btn" onclick="toggleComplete(${todo.id})" title="${todo.completed ? 'Als offen markieren' : 'Als erledigt markieren'}">
+                ${todo.completed ? '↩️' : '✅'}
+              </button>
+              <button class="action-btn edit-btn" onclick="editTodo(${todo.id})" title="Bearbeiten">
+                ✏️
+              </button>
+              <button class="action-btn delete-btn" onclick="deleteTodo(${todo.id})" title="Löschen">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </li>
+      `;
+    }
+    
+    function getFilteredTodos() {
+      let todos = todoDB.getAllTodos();
+      
+      // Apply filters
+      if (currentFilters.search) {
+        const searchTerm = currentFilters.search.toLowerCase();
+        todos = todos.filter(todo => 
+          todo.title.toLowerCase().includes(searchTerm) ||
+          todo.notes.toLowerCase().includes(searchTerm)
+        );
+      }
+      
+      if (currentFilters.category !== 'all') {
+        todos = todos.filter(todo => todo.category === currentFilters.category);
+      }
+      
+      if (currentFilters.priority !== 'all') {
+        todos = todos.filter(todo => todo.priority === currentFilters.priority);
+      }
+      
+      if (currentFilters.status !== 'all') {
+        if (currentFilters.status === 'completed') {
+          todos = todos.filter(todo => todo.completed);
+        } else if (currentFilters.status === 'pending') {
+          todos = todos.filter(todo => !todo.completed);
+        } else if (currentFilters.status === 'overdue') {
+          todos = todos.filter(todo => !todo.completed && isOverdue(todo));
+        }
+      }
+      
+      // Sort by priority and due date
+      return todos.sort((a, b) => {
+        // Completed tasks go to bottom
+        if (a.completed !== b.completed) {
+          return a.completed ? 1 : -1;
+        }
+        
+        // Sort by priority
+        const priorityOrder = { high: 3, medium: 2, low: 1 };
+        const priorityDiff = priorityOrder[b.priority] - priorityOrder[a.priority];
+        if (priorityDiff !== 0) return priorityDiff;
+        
+        // Sort by due date
+        if (a.dueDate && b.dueDate) {
+          return new Date(a.dueDate) - new Date(b.dueDate);
+        }
+        if (a.dueDate) return -1;
+        if (b.dueDate) return 1;
+        
+        // Sort by creation date
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+    }
+    
+    function isOverdue(todo) {
+      if (!todo.dueDate) return false;
+      
+      const now = new Date();
+      const dueDateTime = new Date(todo.dueDate + (todo.dueTime ? `T${todo.dueTime}` : 'T23:59'));
+      
+      return now > dueDateTime;
+    }
+    
+    function formatDueDate(todo) {
+      if (!todo.dueDate) return '';
+      
+      const dueDate = new Date(todo.dueDate);
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      
+      let dateClass = 'due-date';
+      let dateText = '';
+      
+      if (dueDate.toDateString() === today.toDateString()) {
+        dateText = '🔥 Heute';
+        dateClass += ' today';
+      } else if (dueDate.toDateString() === tomorrow.toDateString()) {
+        dateText = '⏰ Morgen';
+      } else if (!todo.completed && isOverdue(todo)) {
+        dateText = '⚠️ Überfällig';
+        dateClass += ' overdue';
+      } else {
+        dateText = `📅 ${dueDate.toLocaleDateString('de-DE')}`;
+      }
+      
+      if (todo.dueTime) {
+        dateText += ` ${todo.dueTime}`;
+      }
+      
+      return `<span class="${dateClass}">${dateText}</span>`;
+    }
+    
+    function showNotification(message, type) {
+      // Simple notification system
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+        background: ${type === 'success' ? '#28a745' : '#d24e35'};
+        color: white;
+        border-radius: 6px;
+        z-index: 10000;
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        animation: slideIn 0.3s ease-out;
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-in forwards';
+        setTimeout(() => {
+          document.body.removeChild(notification);
+        }, 300);
+      }, 3000);
+    }
+    
+    // Event listeners
+    document.getElementById('todoInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addTodo();
+      }
+    });
+    
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      currentFilters.search = e.target.value;
+      updateDisplay();
+    });
+    
+    document.getElementById('categoryFilter').addEventListener('change', function(e) {
+      currentFilters.category = e.target.value;
+      updateDisplay();
+    });
+    
+    document.getElementById('priorityFilter').addEventListener('change', function(e) {
+      currentFilters.priority = e.target.value;
+      updateDisplay();
+    });
+    
+    document.getElementById('statusFilter').addEventListener('change', function(e) {
+      currentFilters.status = e.target.value;
+      updateDisplay();
+    });
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeEditDialog();
+      }
+    });
+    
+    // Add CSS animations
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+    
+    // Initial display update
+    updateDisplay();
+    
+    // Check for overdue tasks every minute
+    setInterval(() => {
+      updateDisplay();
+    }, 60000);
+  </script>
+</body>
+</html>

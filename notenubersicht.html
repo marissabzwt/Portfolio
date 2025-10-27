@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Notenübersicht - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .grades-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #ECE4E5;
+      border-radius: 12px;
+    }
+    
+    .subject-input {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .input-field {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.8rem;
+      border: 2px solid #8090A8;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #8090A8;
+    }
+    
+    .grade-select {
+      width: 100px;
+      padding: 0.8rem;
+      border: 2px solid #8090A8;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: #8090A8;
+      background: white;
+    }
+    
+    .add-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    
+    .add-button:hover {
+      background: #72251F;
+    }
+    
+    .grades-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    
+    .grades-table th,
+    .grades-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+      color: #8090A8;
+    }
+    
+    .grades-table th {
+      background: #8090A8;
+      color: white;
+      font-weight: 600;
+    }
+    
+    .grades-table tr:hover {
+      background: #f8f9fa;
+    }
+    
+    .grade-cell {
+      font-weight: 600;
+      text-align: center;
+    }
+    
+    .grade-15, .grade-14, .grade-13 { color: #28a745; font-weight: bold; }
+    .grade-12, .grade-11, .grade-10 { color: #28a745; }
+    .grade-9, .grade-8, .grade-7 { color: #ffc107; }
+    .grade-6, .grade-5, .grade-4 { color: #fd7e14; }
+    .grade-3, .grade-2, .grade-1, .grade-0 { color: #dc3545; }
+    
+    .delete-btn {
+      background: #72251F;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .delete-btn:hover {
+      background: #2E1819;
+    }
+    
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #8090A8;
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-note {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #72251F;
+      margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+      color: #666;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .subjects-overview {
+      margin: 2rem 0;
+    }
+    
+    .subject-group {
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .subject-header {
+      background: #8090A8;
+      color: white;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    
+    .subject-average {
+      font-size: 1.1rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+    
+    .subject-average.low {
+      background: #72251F;
+      color: white;
+    }
+    
+    .subject-grades {
+      padding: 0;
+    }
+    
+    .subject-grades table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .subject-grades th,
+    .subject-grades td {
+      padding: 0.8rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+      color: #8090A8;
+    }
+    
+    .subject-grades th {
+      background: #f8f9fa;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .subject-grades tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .back-button:hover {
+      background: #72251F;
+    }
+    
+    .db-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    
+    .db-button:hover {
+      background: #72251F;
+    }
+    
+    .db-button.danger {
+      background: #72251F;
+    }
+    
+    .db-button.danger:hover {
+      background: #2E1819;
+    }
+    
+    .message {
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .import-dialog, .edit-dialog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .import-content, .edit-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .edit-form label {
+      font-weight: 600;
+      color: #8090A8;
+      margin-bottom: 0.3rem;
+    }
+    
+    .edit-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'Inter', sans-serif;
+      margin-right: 0.5rem;
+    }
+    
+    .edit-button:hover {
+      background: #72251F;
+    }
+    
+    .category-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .category-klausur {
+      background: #72251F;
+      color: white;
+    }
+    
+    .category-sonstige {
+      background: #8090A8;
+      color: white;
+    }
+    
+    .weighted-average {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.3rem;
+    }
+    
+    .weighted-average strong {
+      color: #8090A8;
+    }
+    
+    .import-textarea {
+      width: 100%;
+      height: 200px;
+      padding: 1rem;
+      border: 2px solid #8090A8;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #666;
+    }
+    
+    .empty-state h3 {
+      color: #5b86ae;
+      margin-bottom: 1rem;
+    }
+    
+    @media (max-width: 600px) {
+      .subject-input {
+        flex-direction: column;
+      }
+      
+      .grades-table {
+        font-size: 0.9rem;
+      }
+      
+      .grades-table th,
+      .grades-table td {
+        padding: 0.8rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="grades-container">
+      <h2>Notenübersicht</h2>
+      <p>Verwalte deine Oberstufen-Punkte und behalte den Überblick über deine Leistungen:</p>
+      
+      <div class="subject-input">
+        <input type="text" id="subjectInput" class="input-field" placeholder="Fach eingeben..." maxlength="50">
+        <select id="gradeSelect" class="grade-select">
+          <option value="15">15 Punkte (1+)</option>
+          <option value="14">14 Punkte (1)</option>
+          <option value="13">13 Punkte (1-)</option>
+          <option value="12">12 Punkte (2+)</option>
+          <option value="11">11 Punkte (2)</option>
+          <option value="10">10 Punkte (2-)</option>
+          <option value="9">9 Punkte (3+)</option>
+          <option value="8">8 Punkte (3)</option>
+          <option value="7">7 Punkte (3-)</option>
+          <option value="6">6 Punkte (4+)</option>
+          <option value="5">5 Punkte (4)</option>
+          <option value="4">4 Punkte (4-)</option>
+          <option value="3">3 Punkte (5+)</option>
+          <option value="2">2 Punkte (5)</option>
+          <option value="1">1 Punkt (5-)</option>
+          <option value="0">0 Punkte (6)</option>
+        </select>
+        <select id="categorySelect" class="grade-select">
+          <option value="klausur">Klausur</option>
+          <option value="sonstige">Sonstige</option>
+        </select>
+        <input type="text" id="noteInput" class="input-field" placeholder="Notiz (optional)..." maxlength="100">
+        <button onclick="addGrade()" class="add-button">Hinzufügen</button>
+      </div>
+      
+      <div class="database-controls" style="margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <button onclick="exportData()" class="db-button">Daten exportieren</button>
+        <button onclick="showImportDialog()" class="db-button">Daten importieren</button>
+        <button onclick="clearAllData()" class="db-button danger">Alle Daten löschen</button>
+      </div>
+      
+      <div class="stats-container" id="statsContainer">
+        <div class="stat-card">
+          <div class="stat-number" id="averageGrade">-</div>
+          <div class="stat-note" id="averageNote">-</div>
+          <div class="stat-label">Gesamtdurchschnitt</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="bestGrade">-</div>
+          <div class="stat-label">Höchste Punkte</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="worstGrade">-</div>
+          <div class="stat-label">Niedrigste Punkte</div>
+        </div>
+      </div>
+      
+      <div id="messageContainer"></div>
+      
+      <div id="gradesTableContainer">
+        <div class="empty-state" id="emptyState">
+          <h3>Noch keine Punkte eingetragen</h3>
+          <p>Füge deine ersten Punkte hinzu, um deine Übersicht zu starten!</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Import Dialog -->
+    <div id="importDialog" class="import-dialog">
+      <div class="import-content">
+        <h3>Daten importieren</h3>
+        <p>Füge hier deine JSON-Daten ein:</p>
+        <textarea id="importTextarea" class="import-textarea" placeholder='[{"id":1,"subject":"Mathematik","grade":11,"note":"Test","date":"2025-10-21"}]'></textarea>
+        <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+          <button onclick="closeImportDialog()" class="db-button">Abbrechen</button>
+          <button onclick="importData()" class="add-button">Importieren</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Dialog -->
+    <div id="editDialog" class="edit-dialog">
+      <div class="edit-content">
+        <h3>Eintrag bearbeiten</h3>
+        <form class="edit-form" onsubmit="saveEditedGrade(event)">
+          <div>
+            <label for="editSubject">Fach:</label>
+            <input type="text" id="editSubject" class="input-field" required maxlength="50">
+          </div>
+          <div>
+            <label for="editGrade">Punkte:</label>
+            <select id="editGrade" class="grade-select" required>
+              <option value="15">15 Punkte (1+)</option>
+              <option value="14">14 Punkte (1)</option>
+              <option value="13">13 Punkte (1-)</option>
+              <option value="12">12 Punkte (2+)</option>
+              <option value="11">11 Punkte (2)</option>
+              <option value="10">10 Punkte (2-)</option>
+              <option value="9">9 Punkte (3+)</option>
+              <option value="8">8 Punkte (3)</option>
+              <option value="7">7 Punkte (3-)</option>
+              <option value="6">6 Punkte (4+)</option>
+              <option value="5">5 Punkte (4)</option>
+              <option value="4">4 Punkte (4-)</option>
+              <option value="3">3 Punkte (5+)</option>
+              <option value="2">2 Punkte (5)</option>
+              <option value="1">1 Punkt (5-)</option>
+              <option value="0">0 Punkte (6)</option>
+            </select>
+          </div>
+          <div>
+            <label for="editCategory">Kategorie:</label>
+            <select id="editCategory" class="grade-select" required>
+              <option value="klausur">Klausur</option>
+              <option value="sonstige">Sonstige</option>
+            </select>
+          </div>
+          <div>
+            <label for="editNote">Notiz:</label>
+            <input type="text" id="editNote" class="input-field" maxlength="100">
+          </div>
+          <div>
+            <label for="editDate">Datum:</label>
+            <input type="date" id="editDate" class="input-field" required>
+          </div>
+          <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: flex-end;">
+            <button type="button" onclick="closeEditDialog()" class="db-button">Abbrechen</button>
+            <button type="submit" class="add-button">Speichern</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  
+  <script>
+    // Datenbank-Funktionen für lokale Speicherung
+    class GradesDatabase {
+      constructor() {
+        this.storageKey = 'marissa_grades_db';
+        this.initializeDatabase();
+      }
+      
+      initializeDatabase() {
+        if (!localStorage.getItem(this.storageKey)) {
+          const initialData = [
+            { id: 1, subject: 'Mathematik', grade: 11, category: 'klausur', note: 'Klassenarbeit Algebra', date: '2025-10-15' },
+            { id: 2, subject: 'Deutsch', grade: 12, category: 'sonstige', note: 'Aufsatz', date: '2025-10-10' },
+            { id: 3, subject: 'Englisch', grade: 14, category: 'sonstige', note: 'Mündliche Prüfung', date: '2025-10-12' },
+            { id: 4, subject: 'Geschichte', grade: 8, category: 'klausur', note: 'Test 19. Jahrhundert', date: '2025-10-08' },
+            { id: 5, subject: 'Biologie', grade: 10, category: 'sonstige', note: 'Praktikum', date: '2025-10-14' }
+          ];
+          this.saveGrades(initialData);
+        } else {
+          // Migration: Add category field to existing data if missing
+          const grades = this.getAllGrades();
+          let needsUpdate = false;
+          grades.forEach(grade => {
+            if (!grade.category) {
+              grade.category = 'sonstige'; // default to 'sonstige' for existing entries
+              needsUpdate = true;
+            }
+          });
+          if (needsUpdate) {
+            this.saveGrades(grades);
+          }
+        }
+      }
+      
+      getAllGrades() {
+        try {
+          const data = localStorage.getItem(this.storageKey);
+          return data ? JSON.parse(data) : [];
+        } catch (error) {
+          console.error('Fehler beim Laden der Daten:', error);
+          return [];
+        }
+      }
+      
+      saveGrades(grades) {
+        try {
+          localStorage.setItem(this.storageKey, JSON.stringify(grades));
+          return true;
+        } catch (error) {
+          console.error('Fehler beim Speichern der Daten:', error);
+          return false;
+        }
+      }
+      
+      addGrade(subject, grade, category, note) {
+        const grades = this.getAllGrades();
+        const newGrade = {
+          id: this.getNextId(),
+          subject: subject,
+          grade: parseInt(grade),
+          category: category,
+          note: note || '-',
+          date: new Date().toISOString().split('T')[0]
+        };
+        grades.push(newGrade);
+        return this.saveGrades(grades);
+      }
+      
+      deleteGrade(id) {
+        const grades = this.getAllGrades();
+        const filteredGrades = grades.filter(grade => grade.id !== id);
+        return this.saveGrades(filteredGrades);
+      }
+      
+      updateGrade(id, subject, grade, category, note, date) {
+        const grades = this.getAllGrades();
+        const gradeIndex = grades.findIndex(g => g.id === id);
+        if (gradeIndex !== -1) {
+          grades[gradeIndex] = {
+            id: id,
+            subject: subject,
+            grade: parseInt(grade),
+            category: category,
+            note: note || '-',
+            date: date
+          };
+          return this.saveGrades(grades);
+        }
+        return false;
+      }
+      
+      getGradeById(id) {
+        const grades = this.getAllGrades();
+        return grades.find(grade => grade.id === id);
+      }
+      
+      getNextId() {
+        const grades = this.getAllGrades();
+        return grades.length > 0 ? Math.max(...grades.map(g => g.id)) + 1 : 1;
+      }
+      
+      exportData() {
+        const grades = this.getAllGrades();
+        const dataStr = JSON.stringify(grades, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'notenubersicht_backup.json';
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+      
+      importData(jsonData) {
+        try {
+          const grades = JSON.parse(jsonData);
+          if (Array.isArray(grades)) {
+            return this.saveGrades(grades);
+          }
+          return false;
+        } catch (error) {
+          console.error('Fehler beim Importieren:', error);
+          return false;
+        }
+      }
+      
+      clearAllData() {
+        localStorage.removeItem(this.storageKey);
+        this.initializeDatabase();
+      }
+    }
+    
+    // Datenbank-Instanz erstellen
+    const gradesDB = new GradesDatabase();
+    let grades = gradesDB.getAllGrades();
+    
+    function addGrade() {
+      const subjectInput = document.getElementById('subjectInput');
+      const gradeSelect = document.getElementById('gradeSelect');
+      const categorySelect = document.getElementById('categorySelect');
+      const noteInput = document.getElementById('noteInput');
+      
+      const subject = subjectInput.value.trim();
+      const grade = parseInt(gradeSelect.value);
+      const category = categorySelect.value;
+      const note = noteInput.value.trim();
+      
+      if (subject === '') {
+        alert('Bitte gib ein Fach ein!');
+        return;
+      }
+      
+      // In Datenbank speichern
+      if (gradesDB.addGrade(subject, grade, category, note)) {
+        // Lokale Liste aktualisieren
+        grades = gradesDB.getAllGrades();
+        
+        // Eingabefelder zurücksetzen
+        subjectInput.value = '';
+        gradeSelect.value = '15';
+        categorySelect.value = 'klausur';
+        noteInput.value = '';
+        
+        updateDisplay();
+        showMessage('Note erfolgreich hinzugefügt!', 'success');
+      } else {
+        showMessage('Fehler beim Speichern der Note!', 'error');
+      }
+    }
+    
+    function deleteGrade(id) {
+      if (confirm('Möchtest du diese Punkte wirklich löschen?')) {
+        if (gradesDB.deleteGrade(id)) {
+          grades = gradesDB.getAllGrades();
+          updateDisplay();
+          showMessage('Note erfolgreich gelöscht!', 'success');
+        } else {
+          showMessage('Fehler beim Löschen der Note!', 'error');
+        }
+      }
+    }
+    
+    let editingGradeId = null;
+    
+    function editGrade(id) {
+      const grade = gradesDB.getGradeById(id);
+      if (!grade) {
+        showMessage('Fehler: Eintrag nicht gefunden!', 'error');
+        return;
+      }
+      
+      editingGradeId = id;
+      
+      // Fill form with current values
+      document.getElementById('editSubject').value = grade.subject;
+      document.getElementById('editGrade').value = grade.grade;
+      document.getElementById('editCategory').value = grade.category || 'sonstige';
+      document.getElementById('editNote').value = grade.note === '-' ? '' : grade.note;
+      document.getElementById('editDate').value = grade.date;
+      
+      // Show dialog
+      document.getElementById('editDialog').style.display = 'flex';
+    }
+    
+    function closeEditDialog() {
+      document.getElementById('editDialog').style.display = 'none';
+      editingGradeId = null;
+      
+      // Clear form
+      document.getElementById('editSubject').value = '';
+      document.getElementById('editGrade').value = '15';
+      document.getElementById('editCategory').value = 'klausur';
+      document.getElementById('editNote').value = '';
+      document.getElementById('editDate').value = '';
+    }
+    
+    function saveEditedGrade(event) {
+      event.preventDefault();
+      
+      if (editingGradeId === null) {
+        showMessage('Fehler: Kein Eintrag zum Bearbeiten ausgewählt!', 'error');
+        return;
+      }
+      
+      const subject = document.getElementById('editSubject').value.trim();
+      const grade = parseInt(document.getElementById('editGrade').value);
+      const category = document.getElementById('editCategory').value;
+      const note = document.getElementById('editNote').value.trim();
+      const date = document.getElementById('editDate').value;
+      
+      if (subject === '' || !date) {
+        showMessage('Bitte fülle alle Pflichtfelder aus!', 'error');
+        return;
+      }
+      
+      if (gradesDB.updateGrade(editingGradeId, subject, grade, category, note, date)) {
+        grades = gradesDB.getAllGrades();
+        updateDisplay();
+        closeEditDialog();
+        showMessage('Eintrag erfolgreich bearbeitet!', 'success');
+      } else {
+        showMessage('Fehler beim Speichern der Änderungen!', 'error');
+      }
+    }
+    
+    function updateDisplay() {
+      updateStats();
+      updateTable();
+    }
+
+    // Funktion zur Umwandlung von Notenpunkten in Noten
+    function pointsToGrade(points) {
+      if (points >= 15) return "1+";
+      if (points >= 14) return "1";
+      if (points >= 13) return "1-";
+      if (points >= 12) return "2+";
+      if (points >= 11) return "2";
+      if (points >= 10) return "2-";
+      if (points >= 9) return "3+";
+      if (points >= 8) return "3";
+      if (points >= 7) return "3-";
+      if (points >= 6) return "4+";
+      if (points >= 5) return "4";
+      if (points >= 4) return "4-";
+      if (points >= 3) return "5+";
+      if (points >= 2) return "5";
+      if (points >= 1) return "5-";
+      return "6";
+    }
+    
+    function updateStats() {
+      const totalGrades = grades.length;
+      
+      if (totalGrades === 0) {
+        document.getElementById('averageGrade').textContent = '-';
+        document.getElementById('averageNote').textContent = '-';
+        document.getElementById('bestGrade').textContent = '-';
+        document.getElementById('worstGrade').textContent = '-';
+        return;
+      }
+      
+      // Calculate overall weighted average across all subjects
+      const groupedGrades = {};
+      grades.forEach(grade => {
+        if (!groupedGrades[grade.subject]) {
+          groupedGrades[grade.subject] = [];
+        }
+        groupedGrades[grade.subject].push(grade);
+      });
+      
+      // Calculate weighted average for each subject
+      const subjectAverages = [];
+      Object.keys(groupedGrades).forEach(subject => {
+        const subjectGrades = groupedGrades[subject];
+        const klausurGrades = subjectGrades.filter(g => g.category === 'klausur');
+        const sonstigeGrades = subjectGrades.filter(g => g.category === 'sonstige');
+        
+        let weightedAverage = 0;
+        
+        if (klausurGrades.length > 0 && sonstigeGrades.length > 0) {
+          const klausurAvg = klausurGrades.reduce((sum, g) => sum + g.grade, 0) / klausurGrades.length;
+          const sonstigeAvg = sonstigeGrades.reduce((sum, g) => sum + g.grade, 0) / sonstigeGrades.length;
+          weightedAverage = (klausurAvg * 0.5) + (sonstigeAvg * 0.5);
+        } else if (klausurGrades.length > 0) {
+          weightedAverage = klausurGrades.reduce((sum, g) => sum + g.grade, 0) / klausurGrades.length;
+        } else if (sonstigeGrades.length > 0) {
+          weightedAverage = sonstigeGrades.reduce((sum, g) => sum + g.grade, 0) / sonstigeGrades.length;
+        }
+        
+        if (weightedAverage > 0) {
+          subjectAverages.push(weightedAverage);
+        }
+      });
+      
+      // Overall average from subject averages
+      const overallAverage = subjectAverages.length > 0 
+        ? (subjectAverages.reduce((sum, avg) => sum + avg, 0) / subjectAverages.length).toFixed(1)
+        : '-';
+      
+      const bestGrade = Math.max(...grades.map(g => g.grade));
+      const worstGrade = Math.min(...grades.map(g => g.grade));
+      
+      // Update Gesamtdurchschnitt with both points and grade
+      document.getElementById('averageGrade').textContent = overallAverage + ' Punkte';
+      document.getElementById('averageNote').textContent = overallAverage !== '-' ? pointsToGrade(parseFloat(overallAverage)) : '-';
+      document.getElementById('bestGrade').textContent = bestGrade;
+      document.getElementById('worstGrade').textContent = worstGrade;
+    }
+    
+    function updateTable() {
+      const container = document.getElementById('gradesTableContainer');
+      
+      if (grades.length === 0) {
+        container.innerHTML = '<div class="empty-state"><h3>Noch keine Punkte eingetragen</h3><p>Füge deine ersten Punkte hinzu, um deine Übersicht zu starten!</p></div>';
+        return;
+      }
+      
+      // Group grades by subject
+      const groupedGrades = {};
+      grades.forEach(grade => {
+        if (!groupedGrades[grade.subject]) {
+          groupedGrades[grade.subject] = [];
+        }
+        groupedGrades[grade.subject].push(grade);
+      });
+      
+      // Calculate weighted subject averages (50% Klausur, 50% Sonstige)
+      const subjectAverages = {};
+      Object.keys(groupedGrades).forEach(subject => {
+        const subjectGrades = groupedGrades[subject];
+        const klausurGrades = subjectGrades.filter(g => g.category === 'klausur');
+        const sonstigeGrades = subjectGrades.filter(g => g.category === 'sonstige');
+        
+        let klausurAverage = 0;
+        let sonstigeAverage = 0;
+        let weightedAverage = 0;
+        
+        if (klausurGrades.length > 0) {
+          klausurAverage = klausurGrades.reduce((sum, g) => sum + g.grade, 0) / klausurGrades.length;
+        }
+        
+        if (sonstigeGrades.length > 0) {
+          sonstigeAverage = sonstigeGrades.reduce((sum, g) => sum + g.grade, 0) / sonstigeGrades.length;
+        }
+        
+        // Calculate weighted average (50:50)
+        if (klausurGrades.length > 0 && sonstigeGrades.length > 0) {
+          weightedAverage = (klausurAverage * 0.5) + (sonstigeAverage * 0.5);
+        } else if (klausurGrades.length > 0) {
+          weightedAverage = klausurAverage; // Only Klausur grades exist
+        } else if (sonstigeGrades.length > 0) {
+          weightedAverage = sonstigeAverage; // Only Sonstige grades exist
+        }
+        
+        subjectAverages[subject] = {
+          weighted: weightedAverage,
+          klausur: klausurAverage,
+          sonstige: sonstigeAverage,
+          hasKlausur: klausurGrades.length > 0,
+          hasSonstige: sonstigeGrades.length > 0
+        };
+      });
+      
+      // Generate HTML for each subject group
+      const subjectsHTML = Object.keys(groupedGrades)
+        .sort()
+        .map(subject => {
+          const subjectGrades = groupedGrades[subject];
+          const averages = subjectAverages[subject];
+          const weightedAvg = averages.weighted.toFixed(1);
+          const isLowAverage = averages.weighted < 5;
+          
+          // Build average display text
+          let averageText = `⌀ ${weightedAvg} ${getGradeText(Math.round(averages.weighted))}`;
+          let detailsText = '';
+          
+          if (averages.hasKlausur && averages.hasSonstige) {
+            detailsText = `K: ${averages.klausur.toFixed(1)} | S: ${averages.sonstige.toFixed(1)}`;
+          } else if (averages.hasKlausur) {
+            detailsText = 'Nur Klausuren';
+          } else if (averages.hasSonstige) {
+            detailsText = 'Nur Sonstige';
+          }
+          
+          return `
+            <div class="subject-group">
+              <div class="subject-header">
+                <div>
+                  <span>${subject}</span>
+                  ${detailsText ? `<div class="weighted-average">${detailsText}</div>` : ''}
+                </div>
+                <span class="subject-average ${isLowAverage ? 'low' : ''}">
+                  ${averageText}
+                </span>
+              </div>
+              <div class="subject-grades">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Kategorie</th>
+                      <th>Punkte</th>
+                      <th>Notiz</th>
+                      <th>Datum</th>
+                      <th>Aktion</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${subjectGrades
+                      .sort((a, b) => new Date(b.date) - new Date(a.date))
+                      .map(grade => `
+                        <tr>
+                          <td>
+                            <span class="category-badge category-${grade.category}">
+                              ${grade.category === 'klausur' ? 'Klausur' : 'Sonstige'}
+                            </span>
+                          </td>
+                          <td class="grade-cell grade-${grade.grade}">${grade.grade} ${getGradeText(grade.grade)}</td>
+                          <td>${grade.note}</td>
+                          <td>${formatDate(grade.date)}</td>
+                          <td>
+                            <button class="edit-button" onclick="editGrade(${grade.id})">Bearbeiten</button>
+                            <button class="delete-btn" onclick="deleteGrade(${grade.id})">Löschen</button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join('');
+      
+      container.innerHTML = `<div class="subjects-overview">${subjectsHTML}</div>`;
+    }
+    
+    function formatDate(dateString) {
+      const date = new Date(dateString + 'T00:00:00');
+      return date.toLocaleDateString('de-DE', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+    
+    function getGradeText(grade) {
+      const gradeTexts = {
+        15: '(1+)', 14: '(1)', 13: '(1-)',
+        12: '(2+)', 11: '(2)', 10: '(2-)',
+        9: '(3+)', 8: '(3)', 7: '(3-)',
+        6: '(4+)', 5: '(4)', 4: '(4-)',
+        3: '(5+)', 2: '(5)', 1: '(5-)',
+        0: '(6)'
+      };
+      return gradeTexts[grade] || '';
+    }
+    
+    // Enter-Taste zum Hinzufügen
+    document.getElementById('subjectInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addGrade();
+      }
+    });
+    
+    document.getElementById('noteInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        addGrade();
+      }
+    });
+    
+    // Zusätzliche Funktionen für Datenbank-Management
+    function showMessage(message, type) {
+      const container = document.getElementById('messageContainer');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${type}`;
+      messageDiv.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(messageDiv);
+      
+      // Nachricht nach 3 Sekunden ausblenden
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 3000);
+    }
+    
+    function exportData() {
+      try {
+        gradesDB.exportData();
+        showMessage('Daten erfolgreich exportiert!', 'success');
+      } catch (error) {
+        showMessage('Fehler beim Exportieren der Daten!', 'error');
+      }
+    }
+    
+    function showImportDialog() {
+      document.getElementById('importDialog').style.display = 'flex';
+    }
+    
+    function closeImportDialog() {
+      document.getElementById('importDialog').style.display = 'none';
+      document.getElementById('importTextarea').value = '';
+    }
+    
+    function importData() {
+      const textarea = document.getElementById('importTextarea');
+      const jsonData = textarea.value.trim();
+      
+      if (!jsonData) {
+        showMessage('Bitte füge JSON-Daten ein!', 'error');
+        return;
+      }
+      
+      if (gradesDB.importData(jsonData)) {
+        grades = gradesDB.getAllGrades();
+        updateDisplay();
+        closeImportDialog();
+        showMessage('Daten erfolgreich importiert!', 'success');
+      } else {
+        showMessage('Fehler beim Importieren! Überprüfe das JSON-Format.', 'error');
+      }
+    }
+    
+    function clearAllData() {
+      if (confirm('ACHTUNG: Alle gespeicherten Noten werden unwiderruflich gelöscht!\n\nMöchtest du wirklich fortfahren?')) {
+        if (confirm('Bist du dir absolut sicher? Diese Aktion kann nicht rückgängig gemacht werden!')) {
+          gradesDB.clearAllData();
+          grades = gradesDB.getAllGrades();
+          updateDisplay();
+          showMessage('Alle Daten wurden gelöscht und Beispieldaten wiederhergestellt.', 'success');
+        }
+      }
+    }
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      // Strg+E für Export
+      if (e.ctrlKey && e.key === 'e') {
+        e.preventDefault();
+        exportData();
+      }
+      // Strg+I für Import
+      if (e.ctrlKey && e.key === 'i') {
+        e.preventDefault();
+        showImportDialog();
+      }
+      // Escape zum Schließen der Dialoge
+      if (e.key === 'Escape') {
+        closeImportDialog();
+        closeEditDialog();
+      }
+    });
+    
+    // Initial display update
+    updateDisplay();
+  </script>
+</body>
+</html>

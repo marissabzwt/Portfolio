@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Warum Wirtschaftsinformatik? - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .winf-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: linear-gradient(135deg, #ECE4E5 0%, #dad5c9 100%);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(25, 43, 81, 0.15);
+    }
+
+    .winf-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .winf-title {
+      color: #192B51;
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .winf-subtitle {
+      color: #72251F;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .intro-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .intro-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .intro-content {
+      background: #ECE4E5;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #72251F;
+    }
+
+    .journey-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .journey-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .journey-card {
+      background: #C6D0DD;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #8090A8;
+    }
+
+    .journey-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .journey-text {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .skills-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .skills-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .skills-content {
+      background: #C6D0DD;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #8090A8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .skills-list {
+      margin: 0.5rem 0;
+    }
+
+    .skills-list ul {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .quote-section {
+      background: linear-gradient(135deg, #72251F, #8B2F23);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '💼';
+      position: absolute;
+      top: -10px;
+      right: 20px;
+      font-size: 6rem;
+      opacity: 0.1;
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .vision-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .vision-title {
+      color: #192B51;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .vision-card {
+      background: #ECE4E5;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #72251F;
+    }
+
+    .vision-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .vision-text {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 2rem;
+      transition: background 0.2s;
+    }
+
+    .back-button:hover {
+      background: #6A7A94;
+    }
+
+    .spec-highlight {
+      color: #72251F;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .winf-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .winf-title {
+        font-size: 2.2rem;
+      }
+
+      .journey-grid,
+      .vision-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="winf-container">
+      <div class="winf-header">
+        <h1 class="winf-title">💙 Warum Wirtschaftsinformatik?</h1>
+        <p class="winf-subtitle">Die perfekte Brücke zwischen IT und Wirtschaft</p>
+      </div>
+
+      <section class="intro-section">
+        <h2 class="intro-title">🎯 Die perfekte Schnittstelle</h2>
+        <div class="intro-content">
+          <p>Wirtschaftsinformatik verbindet genau das, was mich fasziniert: <strong class="spec-highlight">technisches Denken mit wirtschaftlichem Verständnis</strong>. Es ist die ideale Brücke zwischen IT und Wirtschaft, die mir ermöglicht, Technologie mit echtem Nutzen für Unternehmen zu verbinden.</p>
+        </div>
+      </section>
+
+      <section class="journey-section">
+        <h2 class="journey-title">🚀 Mein Weg zur Wirtschaftsinformatik</h2>
+        <div class="journey-grid">
+          <div class="journey-card">
+            <div class="journey-icon">🚀</div>
+            <div class="journey-text">
+              <strong>Meine digitale Reise</strong><br>
+              <strong>Seit Klasse 5</strong> bin ich durch den Informatik Unterricht von der IT fasziniert. Ich möchte verstehen, wie IT Geschäftsprozesse effizienter gestaltet und Unternehmen voranbringt.
+            </div>
+          </div>
+          <div class="journey-card">
+            <div class="journey-icon">🤖</div>
+            <div class="journey-text">
+              <strong>Interesse an KI</strong><br>
+              Künstliche Intelligenz fasziniert mich besonders. Die Möglichkeiten, wie KI Geschäftsprozesse effizienter gestalten kann und wie sie mehr und mehr im Alltag integriert werden kann sind endlos.
+            </div>
+          </div>
+          <div class="journey-card">
+            <div class="journey-icon">🔧</div>
+            <div class="journey-text">
+              <strong>Praxisbezug</strong><br>
+              Durch mein SAP-Praktikum durfte ich von den Dualis erfahren, wie Theorie- und Praxisphasen im Unternehmen geregelt sind. Gespräche mit langjährigen Mitarbeitern begeistert mich.
+            </div>
+          </div>
+          <div class="journey-card">
+            <div class="journey-icon">🎯</div>
+            <div class="journey-text">
+              <strong>Meine Vision</strong><br>
+              Ich möchte aktiv die digitale Transformation mitgestalten und dabei helfen, dass Unternehmen von aktuellen Technologien profitieren. Wirtschaftsinformatik ist für mich der Schlüssel, um Technologie mit echtem Nutzen zu kreieren.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-section">
+        <h2 class="skills-title">💻 Meine Programmiererfahrung</h2>
+        <div class="skills-content">
+          <div class="skills-grid">
+            <div class="skills-list">
+              <strong>Sprachen:</strong>
+              <ul>
+                <li>HTML & CSS</li>
+                <li>Python</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <div class="skills-list">
+              <strong>Gelernt durch:</strong>
+              <ul>
+                <li>Informatik Unterricht</li>
+                <li>SAP-Praktikum</li>
+                <li>openHPI Online-Kurse</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+</body>
+</html>

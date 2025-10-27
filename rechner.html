@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rechner - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ECE4E5 0%, #dad5c9 100%);
+      min-height: 100vh;
+    }
+
+    .calculator-container {
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: rgba(236, 228, 229, 0.9);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(25, 43, 81, 0.15);
+    }
+    
+    .calculator-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .calculator-title {
+      color: #192B51;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .calculator-subtitle {
+      color: #72251F;
+      font-size: 1rem;
+      margin: 0;
+    }
+    
+    .calculator {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    
+    .display {
+      background: #192B51;
+      color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      text-align: right;
+      font-family: 'Courier New', monospace;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .calculation {
+      font-size: 0.9rem;
+      color: #8090A8;
+      min-height: 20px;
+    }
+    
+    .result {
+      font-size: 2rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+    
+    .btn {
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn-number {
+      background: #C6D0DD;
+      color: #192B51;
+    }
+    
+    .btn-number:hover {
+      background: #B5C4D6;
+    }
+    
+    .btn-operator {
+      background: #8090A8;
+      color: white;
+    }
+    
+    .btn-operator:hover {
+      background: #6A7A94;
+    }
+    
+    .btn-operator.active {
+      background: #72251F;
+      box-shadow: 0 0 0 2px rgba(114, 37, 31, 0.5);
+    }
+    
+    .btn-clear {
+      background: #cf9e76;
+      color: white;
+    }
+    
+    .btn-clear:hover {
+      background: #C18B68;
+    }
+    
+    .btn-equals {
+      background: #72251F;
+      color: white;
+      grid-column: span 2;
+    }
+    
+    .btn-equals:hover {
+      background: #8B2F23;
+    }
+    
+    .btn-zero {
+      grid-column: span 2;
+    }
+    
+    .history-section {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .history-title {
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .history-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .history-item {
+      padding: 0.75rem;
+      border-bottom: 1px solid #ECE4E5;
+      font-family: 'Courier New', monospace;
+      color: #666;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .history-item:hover {
+      background: #ECE4E5;
+    }
+    
+    .history-item:last-child {
+      border-bottom: none;
+    }
+    
+    .history-calculation {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .history-result {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #192B51;
+    }
+    
+    .clear-history {
+      background: #8090A8;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    
+    .clear-history:hover {
+      background: #6A7A94;
+    }
+    
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .back-button:hover {
+      background: #6A7A94;
+    }
+    
+    .error {
+      color: #d24e35 !important;
+      animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.6);
+      pointer-events: none;
+      animation: ripple-animation 0.6s linear;
+    }
+    
+    @keyframes ripple-animation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .calculator-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .calculator-title {
+        font-size: 2rem;
+      }
+      
+      .btn {
+        padding: 0.75rem;
+        font-size: 1rem;
+      }
+      
+      .result {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rechner.html">Rechner</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="calculator-container">
+      <div class="calculator-header">
+        <h1 class="calculator-title">🧮 Rechner</h1>
+        <p class="calculator-subtitle">Einfache und erweiterte Berechnungen</p>
+      </div>
+      
+      <div class="calculator">
+        <div class="display">
+          <div class="calculation" id="calculation"></div>
+          <div class="result" id="result">0</div>
+        </div>
+        
+        <div class="buttons">
+          <button class="btn btn-clear" onclick="clearAll()">AC</button>
+          <button class="btn btn-clear" onclick="clearEntry()">C</button>
+          <button class="btn btn-operator" onclick="inputOperator('/')" data-operator="/">÷</button>
+          <button class="btn btn-operator" onclick="inputOperator('*')" data-operator="*">×</button>
+          
+          <button class="btn btn-number" onclick="inputNumber('7')">7</button>
+          <button class="btn btn-number" onclick="inputNumber('8')">8</button>
+          <button class="btn btn-number" onclick="inputNumber('9')">9</button>
+          <button class="btn btn-operator" onclick="inputOperator('-')" data-operator="-">−</button>
+          
+          <button class="btn btn-number" onclick="inputNumber('4')">4</button>
+          <button class="btn btn-number" onclick="inputNumber('5')">5</button>
+          <button class="btn btn-number" onclick="inputNumber('6')">6</button>
+          <button class="btn btn-operator" onclick="inputOperator('+')" data-operator="+">+</button>
+          
+          <button class="btn btn-number" onclick="inputNumber('1')">1</button>
+          <button class="btn btn-number" onclick="inputNumber('2')">2</button>
+          <button class="btn btn-number" onclick="inputNumber('3')">3</button>
+          <button class="btn btn-number" onclick="inputDecimal()">.</button>
+          
+          <button class="btn btn-number btn-zero" onclick="inputNumber('0')">0</button>
+          <button class="btn btn-equals" onclick="calculate()">=</button>
+        </div>
+      </div>
+      
+      <div class="history-section">
+        <h3 class="history-title">Verlauf</h3>
+        <div class="history-list" id="historyList">
+          <div style="text-align: center; color: #666; font-style: italic; padding: 1rem;">
+            Keine Berechnungen im Verlauf
+          </div>
+        </div>
+        <button class="clear-history" onclick="clearHistory()">Verlauf löschen</button>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  
+  <script>
+    class Calculator {
+      constructor() {
+        this.currentInput = '0';
+        this.previousInput = '';
+        this.operator = null;
+        this.waitingForNewNumber = false;
+        this.calculation = '';
+        this.history = this.loadHistory();
+        
+        this.displayCalculation = document.getElementById('calculation');
+        this.displayResult = document.getElementById('result');
+        
+        this.updateDisplay();
+        this.updateHistory();
+        this.setupKeyboardListeners();
+      }
+      
+      inputNumber(num) {
+        if (this.waitingForNewNumber) {
+          this.currentInput = num;
+          this.waitingForNewNumber = false;
+        } else {
+          this.currentInput = this.currentInput === '0' ? num : this.currentInput + num;
+        }
+        
+        this.updateDisplay();
+        this.addRippleEffect(event.target);
+      }
+      
+      inputDecimal() {
+        if (this.waitingForNewNumber) {
+          this.currentInput = '0.';
+          this.waitingForNewNumber = false;
+        } else if (this.currentInput.indexOf('.') === -1) {
+          this.currentInput += '.';
+        }
+        
+        this.updateDisplay();
+        this.addRippleEffect(event.target);
+      }
+      
+      inputOperator(nextOperator) {
+        const inputValue = parseFloat(this.currentInput);
+        
+        if (this.previousInput === '') {
+          this.previousInput = inputValue;
+        } else if (this.operator && !this.waitingForNewNumber) {
+          const result = this.performCalculation();
+          this.currentInput = String(result);
+          this.previousInput = result;
+          this.updateDisplay();
+        }
+        
+        this.waitingForNewNumber = true;
+        this.operator = nextOperator;
+        
+        // Update calculation display
+        this.calculation = `${this.previousInput} ${this.getOperatorSymbol(nextOperator)}`;
+        this.updateDisplay();
+        
+        // Update operator button states
+        this.updateOperatorButtons(nextOperator);
+        this.addRippleEffect(event.target);
+      }
+      
+      calculate() {
+        const inputValue = parseFloat(this.currentInput);
+        
+        if (this.previousInput !== '' && this.operator) {
+          const result = this.performCalculation();
+          
+          // Add to history
+          const calculationString = `${this.previousInput} ${this.getOperatorSymbol(this.operator)} ${inputValue}`;
+          this.addToHistory(calculationString, result);
+          
+          this.currentInput = String(result);
+          this.previousInput = '';
+          this.operator = null;
+          this.waitingForNewNumber = true;
+          this.calculation = '';
+          
+          this.updateDisplay();
+          this.updateOperatorButtons();
+        }
+        
+        this.addRippleEffect(event.target);
+      }
+      
+      performCalculation() {
+        const prev = parseFloat(this.previousInput);
+        const current = parseFloat(this.currentInput);
+        
+        if (isNaN(prev) || isNaN(current)) return current;
+        
+        let result;
+        switch (this.operator) {
+          case '+':
+            result = prev + current;
+            break;
+          case '-':
+            result = prev - current;
+            break;
+          case '*':
+            result = prev * current;
+            break;
+          case '/':
+            if (current === 0) {
+              this.showError();
+              return 0;
+            }
+            result = prev / current;
+            break;
+          default:
+            return current;
+        }
+        
+        // Round to avoid floating point errors
+        return Math.round(result * 100000000) / 100000000;
+      }
+      
+      clearAll() {
+        this.currentInput = '0';
+        this.previousInput = '';
+        this.operator = null;
+        this.waitingForNewNumber = false;
+        this.calculation = '';
+        this.updateDisplay();
+        this.updateOperatorButtons();
+        this.addRippleEffect(event.target);
+      }
+      
+      clearEntry() {
+        this.currentInput = '0';
+        this.updateDisplay();
+        this.addRippleEffect(event.target);
+      }
+      
+      updateDisplay() {
+        this.displayResult.textContent = this.formatNumber(this.currentInput);
+        this.displayCalculation.textContent = this.calculation;
+        
+        // Remove error class if present
+        this.displayResult.classList.remove('error');
+      }
+      
+      formatNumber(num) {
+        const number = parseFloat(num);
+        if (isNaN(number)) return '0';
+        
+        // Handle very large or very small numbers
+        if (Math.abs(number) > 999999999 || (Math.abs(number) < 0.000001 && number !== 0)) {
+          return number.toExponential(6);
+        }
+        
+        // Format with appropriate decimal places
+        const formatted = number.toLocaleString('de-DE', {
+          maximumFractionDigits: 8,
+          useGrouping: true
+        });
+        
+        return formatted;
+      }
+      
+      getOperatorSymbol(op) {
+        const symbols = {
+          '+': '+',
+          '-': '−',
+          '*': '×',
+          '/': '÷'
+        };
+        return symbols[op] || op;
+      }
+      
+      updateOperatorButtons(activeOperator = null) {
+        document.querySelectorAll('.btn-operator').forEach(btn => {
+          btn.classList.remove('active');
+          if (activeOperator && btn.dataset.operator === activeOperator) {
+            btn.classList.add('active');
+          }
+        });
+      }
+      
+      showError() {
+        this.displayResult.textContent = 'Fehler';
+        this.displayResult.classList.add('error');
+        setTimeout(() => {
+          this.clearAll();
+        }, 1500);
+      }
+      
+      addRippleEffect(button) {
+        const ripple = document.createElement('span');
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (rect.width / 2 - size / 2) + 'px';
+        ripple.style.top = (rect.height / 2 - size / 2) + 'px';
+        ripple.classList.add('ripple');
+        
+        button.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      }
+      
+      addToHistory(calculation, result) {
+        const historyItem = {
+          calculation: calculation,
+          result: this.formatNumber(result),
+          timestamp: new Date().toLocaleString('de-DE')
+        };
+        
+        this.history.unshift(historyItem);
+        
+        // Keep only last 20 calculations
+        if (this.history.length > 20) {
+          this.history = this.history.slice(0, 20);
+        }
+        
+        this.saveHistory();
+        this.updateHistory();
+      }
+      
+      updateHistory() {
+        const historyList = document.getElementById('historyList');
+        
+        if (this.history.length === 0) {
+          historyList.innerHTML = `
+            <div style="text-align: center; color: #666; font-style: italic; padding: 1rem;">
+              Keine Berechnungen im Verlauf
+            </div>
+          `;
+          return;
+        }
+        
+        historyList.innerHTML = this.history.map(item => `
+          <div class="history-item" onclick="calculator.useHistoryResult('${item.result}')">
+            <div class="history-calculation">${item.calculation}</div>
+            <div class="history-result">= ${item.result}</div>
+          </div>
+        `).join('');
+      }
+      
+      useHistoryResult(result) {
+        // Remove formatting for calculation
+        const numericResult = result.replace(/\./g, '').replace(/,/g, '.');
+        this.currentInput = numericResult;
+        this.waitingForNewNumber = false;
+        this.calculation = '';
+        this.updateDisplay();
+        this.updateOperatorButtons();
+      }
+      
+      clearHistory() {
+        if (confirm('Möchten Sie den gesamten Verlauf löschen?')) {
+          this.history = [];
+          this.saveHistory();
+          this.updateHistory();
+        }
+      }
+      
+      saveHistory() {
+        try {
+          localStorage.setItem('calculator_history', JSON.stringify(this.history));
+        } catch (error) {
+          console.error('Fehler beim Speichern des Verlaufs:', error);
+        }
+      }
+      
+      loadHistory() {
+        try {
+          const saved = localStorage.getItem('calculator_history');
+          return saved ? JSON.parse(saved) : [];
+        } catch (error) {
+          console.error('Fehler beim Laden des Verlaufs:', error);
+          return [];
+        }
+      }
+      
+      setupKeyboardListeners() {
+        document.addEventListener('keydown', (e) => {
+          e.preventDefault();
+          
+          if (e.key >= '0' && e.key <= '9') {
+            this.inputNumber(e.key);
+          } else if (e.key === '.') {
+            this.inputDecimal();
+          } else if (['+', '-', '*', '/'].includes(e.key)) {
+            this.inputOperator(e.key);
+          } else if (e.key === 'Enter' || e.key === '=') {
+            this.calculate();
+          } else if (e.key === 'Escape') {
+            this.clearAll();
+          } else if (e.key === 'Backspace') {
+            this.clearEntry();
+          }
+        });
+      }
+    }
+    
+    // Global functions for onclick handlers
+    let calculator;
+    
+    function inputNumber(num) {
+      calculator.inputNumber(num);
+    }
+    
+    function inputDecimal() {
+      calculator.inputDecimal();
+    }
+    
+    function inputOperator(op) {
+      calculator.inputOperator(op);
+    }
+    
+    function calculate() {
+      calculator.calculate();
+    }
+    
+    function clearAll() {
+      calculator.clearAll();
+    }
+    
+    function clearEntry() {
+      calculator.clearEntry();
+    }
+    
+    function clearHistory() {
+      calculator.clearHistory();
+    }
+    
+    // Initialize calculator when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      calculator = new Calculator();
+    });
+  </script>
+</body>
+</html>

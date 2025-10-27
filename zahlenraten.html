@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zahlenraten - Marissa Balzuweit</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .game-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #ECE4E5;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(25, 43, 81, 0.1);
+    }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .game-title {
+      color: #192B51;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 1rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .game-subtitle {
+      color: #72251F;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    
+    .game-modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .mode-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .mode-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      border-color: #8090A8;
+    }
+    
+    .mode-card.active {
+      border-color: #72251F;
+      background: #C6D0DD;
+    }
+    
+    .mode-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .mode-title {
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 0.5rem;
+    }
+    
+    .mode-desc {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .game-board {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .game-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .info-card {
+      background: #C6D0DD;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+    
+    .info-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #192B51;
+      display: block;
+    }
+    
+    .info-label {
+      font-size: 0.9rem;
+      color: #72251F;
+      margin-top: 0.25rem;
+    }
+    
+    .range-display {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: #ECE4E5;
+      border-radius: 8px;
+    }
+    
+    .range-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 1rem;
+    }
+    
+    .range-bar {
+      position: relative;
+      height: 8px;
+      background: #E0D1CA;
+      border-radius: 4px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    
+    .range-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #72251F, #8090A8);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    
+    .range-markers {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: #666;
+    }
+    
+    .input-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .guess-input {
+      font-size: 2rem;
+      padding: 1rem 2rem;
+      border: 3px solid #8090A8;
+      border-radius: 12px;
+      text-align: center;
+      width: 200px;
+      max-width: 100%;
+      font-weight: 700;
+      color: #192B51;
+      background: white;
+      transition: all 0.3s;
+      margin-bottom: 1rem;
+    }
+    
+    .guess-input:focus {
+      outline: none;
+      border-color: #72251F;
+      box-shadow: 0 0 0 4px rgba(114, 37, 31, 0.1);
+    }
+    
+    .guess-input:invalid {
+      border-color: #d24e35;
+    }
+    
+    .game-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    
+    .game-btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary {
+      background: #72251F;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #8B2F23;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(114, 37, 31, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #8090A8;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #6A7A94;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(128, 144, 168, 0.3);
+    }
+    
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+    
+    .btn-success:hover {
+      background: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    }
+    
+    .result-section {
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    
+    .result-message {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    
+    .result-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .result-too-low {
+      background: #E3F2FD;
+      color: #1976D2;
+      border: 2px solid #BBDEFB;
+    }
+    
+    .result-too-high {
+      background: #FFF3E0;
+      color: #F57C00;
+      border: 2px solid #FFCC02;
+    }
+    
+    .result-correct {
+      background: #E8F5E8;
+      color: #2E7D32;
+      border: 2px solid #A5D6A7;
+    }
+    
+    .result-error {
+      background: #FFEBEE;
+      color: #C62828;
+      border: 2px solid #FFCDD2;
+    }
+    
+    .guess-history {
+      background: #C6D0DD;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    
+    .history-title {
+      font-weight: 600;
+      color: #192B51;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    
+    .history-item {
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    
+    .history-low {
+      background: #E3F2FD;
+      color: #1976D2;
+    }
+    
+    .history-high {
+      background: #FFF3E0;
+      color: #F57C00;
+    }
+    
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #72251F;
+      display: block;
+    }
+    
+    .stat-label {
+      color: #666;
+      margin-top: 0.5rem;
+    }
+    
+    .celebration {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle, rgba(114,37,31,0.1) 0%, transparent 70%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    
+    .celebration.show {
+      display: flex;
+      animation: celebration 2s ease-in-out;
+    }
+    
+    .celebration-text {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #72251F;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      animation: bounce 1s ease-in-out;
+    }
+    
+    .hint-section {
+      background: #E0D1CA;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      text-align: center;
+    }
+    
+    .hint-text {
+      color: #72251F;
+      font-weight: 500;
+      font-style: italic;
+    }
+    
+    .back-button {
+      background: #8090A8;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+      transition: background 0.2s;
+    }
+    
+    .back-button:hover {
+      background: #6A7A94;
+    }
+    
+    @keyframes celebration {
+      0% { opacity: 0; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-20px); }
+      60% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .pulse {
+      animation: pulse 0.5s ease-in-out;
+    }
+    
+    @media (max-width: 768px) {
+      .game-container {
+        margin: 1rem;
+        padding: 1rem;
+      }
+      
+      .game-title {
+        font-size: 2rem;
+      }
+      
+      .guess-input {
+        width: 150px;
+        font-size: 1.5rem;
+      }
+      
+      .game-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .game-btn {
+        width: 100%;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="Bewerbungsfoto.jpg" alt="Foto von Marissa" class="profile-pic" />
+    <h1 class="maglisto-heading">
+      <a href="index.html" style="color: inherit; text-decoration: none;">
+        <span class="name-display">Marissa Balzuweit</span>
+        <span class="name-full">Marissa Viktoria Balzuweit</span>
+      </a>
+    </h1>
+    <p class="tagline">Schülerin</p>
+    <nav>
+      <div class="dropdown">
+        <a href="index.html#ueber-mich" class="dropdown-toggle">Über mich</a>
+        <div class="dropdown-menu">
+          <a href="index.html#bildungsweg">Bildungsweg</a>
+          <a href="index.html#berufserfahrung">Berufserfahrung</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#projekte" class="dropdown-toggle">Projekte</a>
+        <div class="dropdown-menu">
+          <a href="zahlenraten.html">Zahlenraten</a>
+          <a href="todo.html">ToDo Liste</a>
+          <a href="tagebuch.html">Tagebuch</a>
+          <a href="rezeptbuch.html">Rezeptbuch</a>
+          <a href="notenubersicht.html">Notenübersicht</a>
+          <a href="rechner.html">Rechner</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#duales-studium" class="dropdown-toggle">Duales Studium</a>
+        <div class="dropdown-menu">
+          <a href="warum-wirtschaftsinformatik.html">Warum Wirtschaftsinformatik?</a>
+          <a href="warum-sap.html">Warum SAP?</a>
+          <a href="warum-dual.html">Warum Dual?</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="#" class="dropdown-toggle">Downloads</a>
+        <div class="dropdown-menu">
+          <a href="Lebenslauf_Marissa_Balzuweit.pdf" download="Lebenslauf_Marissa_Balzuweit.pdf">Lebenslauf</a>
+          <a href="Marissa Balzuweit_Teilnahmebescheinigung_Sommerpraktikum25.pdf" download="Teilnahmebescheinigung_Sommerpraktikum.pdf">Teilnahmebescheinigung</a>
+          <a href="Leistungsnachweis Python Ferienkurs 2025.pdf" download="Python_Zertifikat_Marissa_Balzuweit.pdf">Python Zertifikat</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <a href="index.html#kontakt" class="dropdown-toggle">Kontakt</a>
+        <div class="dropdown-menu">
+          <a href="mailto:marissabalzuweit.ak2026@gmail.com">E-Mail</a>
+          <a href="https://www.linkedin.com/in/marissa-balzuweit-91962634b/" target="_blank">LinkedIn</a>
+          <a href="https://github.com/marissabzwt" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+  <main>
+    <a href="index.html" class="back-button">← Zurück zum Portfolio</a>
+    
+    <div class="game-container">
+      <div class="game-header">
+        <h1 class="game-title">🎯 Zahlenraten</h1>
+      </div>
+      
+      <div class="game-modes">
+        <div class="mode-card active" onclick="setDifficulty('easy')">
+          <div class="mode-icon">🟢</div>
+          <div class="mode-title">Einfach</div>
+          <div class="mode-desc">1 - 50 (unbegrenzte Versuche)</div>
+        </div>
+        <div class="mode-card" onclick="setDifficulty('medium')">
+          <div class="mode-icon">🟡</div>
+          <div class="mode-title">Mittel</div>
+          <div class="mode-desc">1 - 100 (10 Versuche)</div>
+        </div>
+        <div class="mode-card" onclick="setDifficulty('hard')">
+          <div class="mode-icon">🔴</div>
+          <div class="mode-title">Schwer</div>
+          <div class="mode-desc">1 - 200 (7 Versuche)</div>
+        </div>
+      </div>
+      
+      <div class="game-board">
+        <div class="celebration" id="celebration">
+          <div class="celebration-text">🎉 Gewonnen! 🎉</div>
+        </div>
+        
+        <div class="game-info">
+          <div class="info-card">
+            <span class="info-number" id="attemptsCount">0</span>
+            <div class="info-label">Versuche</div>
+          </div>
+          <div class="info-card">
+            <span class="info-number" id="attemptsLeft">∞</span>
+            <div class="info-label">Übrig</div>
+          </div>
+          <div class="info-card">
+            <span class="info-number" id="bestScore">-</span>
+            <div class="info-label">Rekord</div>
+          </div>
+          <div class="info-card">
+            <span class="info-number" id="gamesPlayed">0</span>
+            <div class="info-label">Spiele</div>
+          </div>
+        </div>
+        
+        <div class="range-display">
+          <div class="range-text" id="rangeText">Ich denke an eine Zahl zwischen 1 und 50</div>
+          <div class="range-bar">
+            <div class="range-progress" id="rangeProgress"></div>
+          </div>
+          <div class="range-markers">
+            <span id="minRange">1</span>
+            <span id="maxRange">50</span>
+          </div>
+        </div>
+        
+        <div class="input-section">
+          <input type="number" id="guessInput" class="guess-input" min="1" max="50" placeholder="?" autocomplete="off">
+          <div class="game-buttons">
+            <button class="game-btn btn-primary" onclick="makeGuess()" id="guessButton">
+              🎯 Raten
+            </button>
+            <button class="game-btn btn-secondary" onclick="getHint()" id="hintButton">
+              💡 Tipp
+            </button>
+            <button class="game-btn btn-success" onclick="newGame()">
+              🔄 Neues Spiel
+            </button>
+          </div>
+        </div>
+        
+        <div class="result-section" id="resultSection">
+          <div class="result-message" id="resultMessage"></div>
+        </div>
+        
+        <div class="hint-section" id="hintSection" style="display: none;">
+          <div class="hint-text" id="hintText"></div>
+        </div>
+        
+        <div class="guess-history" id="historySection" style="display: none;">
+          <div class="history-title">Bisherige Versuche</div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+      
+      <div class="statistics">
+        <div class="stat-card">
+          <span class="stat-number" id="totalGames">0</span>
+          <div class="stat-label">Gespielte Spiele</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="avgAttempts">0</span>
+          <div class="stat-label">Ø Versuche</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <p>&copy; 2025 Marissa Balzuweit</p>
+  </footer>
+  
+  <script>
+    // Game State Management
+    class NumberGuessingGame {
+      constructor() {
+        this.difficulties = {
+          easy: { min: 1, max: 50, maxAttempts: Infinity, name: 'Einfach' },
+          medium: { min: 1, max: 100, maxAttempts: 10, name: 'Mittel' },
+          hard: { min: 1, max: 200, maxAttempts: 7, name: 'Schwer' }
+        };
+        
+        this.currentDifficulty = 'easy';
+        this.secretNumber = 0;
+        this.attempts = 0;
+        this.guessHistory = [];
+        this.gameWon = false;
+        this.gameOver = false;
+        this.hintsUsed = 0;
+        this.currentMin = 1;
+        this.currentMax = 50;
+        
+        this.loadStatistics();
+        this.newGame();
+        this.updateStatisticsDisplay();
+        
+        // Event Listeners
+        document.getElementById('guessInput').addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') this.makeGuess();
+        });
+        
+        document.getElementById('guessInput').addEventListener('input', this.updateRangeProgress.bind(this));
+      }
+      
+      setDifficulty(difficulty) {
+        this.currentDifficulty = difficulty;
+        
+        // Update UI
+        document.querySelectorAll('.mode-card').forEach(card => {
+          card.classList.remove('active');
+        });
+        event.target.closest('.mode-card').classList.add('active');
+        
+        this.newGame();
+      }
+      
+      newGame() {
+        const config = this.difficulties[this.currentDifficulty];
+        
+        this.secretNumber = Math.floor(Math.random() * (config.max - config.min + 1)) + config.min;
+        this.attempts = 0;
+        this.guessHistory = [];
+        this.gameWon = false;
+        this.gameOver = false;
+        this.hintsUsed = 0;
+        this.currentMin = config.min;
+        this.currentMax = config.max;
+        
+        // Update UI
+        document.getElementById('guessInput').value = '';
+        document.getElementById('guessInput').min = config.min;
+        document.getElementById('guessInput').max = config.max;
+        document.getElementById('guessInput').disabled = false;
+        document.getElementById('guessButton').disabled = false;
+        document.getElementById('hintButton').disabled = false;
+        
+        document.getElementById('rangeText').textContent = `Ich denke an eine Zahl zwischen ${config.min} und ${config.max}`;
+        document.getElementById('minRange').textContent = config.min;
+        document.getElementById('maxRange').textContent = config.max;
+        
+        document.getElementById('attemptsCount').textContent = '0';
+        document.getElementById('attemptsLeft').textContent = config.maxAttempts === Infinity ? '∞' : config.maxAttempts;
+        
+        document.getElementById('resultMessage').className = 'result-message';
+        document.getElementById('resultMessage').textContent = '';
+        document.getElementById('hintSection').style.display = 'none';
+        document.getElementById('historySection').style.display = 'none';
+        document.getElementById('celebration').classList.remove('show');
+        
+        this.updateRangeProgress();
+      }
+      
+      makeGuess() {
+        if (this.gameOver) return;
+        
+        const guessInput = document.getElementById('guessInput');
+        const guess = parseInt(guessInput.value);
+        const config = this.difficulties[this.currentDifficulty];
+        
+        // Validation
+        if (isNaN(guess) || guess < config.min || guess > config.max) {
+          this.showResult(`Bitte gib eine Zahl zwischen ${config.min} und ${config.max} ein!`, 'error');
+          return;
+        }
+        
+        this.attempts++;
+        this.guessHistory.push({ guess, result: this.getResult(guess) });
+        
+        // Update attempts display
+        document.getElementById('attemptsCount').textContent = this.attempts;
+        if (config.maxAttempts !== Infinity) {
+          document.getElementById('attemptsLeft').textContent = config.maxAttempts - this.attempts;
+        }
+        
+        // Check guess
+        if (guess === this.secretNumber) {
+          this.gameWon = true;
+          this.gameOver = true;
+          this.showResult(`🎉 Perfekt! Die Zahl war ${this.secretNumber}!`, 'correct');
+          this.showCelebration();
+          this.saveGame(true);
+          document.getElementById('guessInput').disabled = true;
+          document.getElementById('guessButton').disabled = true;
+          document.getElementById('hintButton').disabled = true;
+        } else if (this.attempts >= config.maxAttempts) {
+          this.gameOver = true;
+          this.showResult(`💥 Spiel vorbei! Die Zahl war ${this.secretNumber}.`, 'error');
+          this.saveGame(false);
+          document.getElementById('guessInput').disabled = true;
+          document.getElementById('guessButton').disabled = true;
+          document.getElementById('hintButton').disabled = true;
+        } else {
+          // Update range
+          if (guess < this.secretNumber) {
+            this.currentMin = Math.max(this.currentMin, guess + 1);
+            this.showResult(`📈 Zu niedrig! Versuche es größer.`, 'too-low');
+          } else {
+            this.currentMax = Math.min(this.currentMax, guess - 1);
+            this.showResult(`📉 Zu hoch! Versuche es kleiner.`, 'too-high');
+          }
+          
+          this.updateRange();
+        }
+        
+        this.updateHistory();
+        this.updateRangeProgress();
+        guessInput.value = '';
+        guessInput.focus();
+      }
+      
+      getResult(guess) {
+        if (guess < this.secretNumber) return 'low';
+        if (guess > this.secretNumber) return 'high';
+        return 'correct';
+      }
+      
+      showResult(message, type) {
+        const resultMessage = document.getElementById('resultMessage');
+        resultMessage.textContent = message;
+        resultMessage.className = `result-message result-${type} show`;
+        
+        // Add pulse animation
+        resultMessage.classList.add('pulse');
+        setTimeout(() => {
+          resultMessage.classList.remove('pulse');
+        }, 500);
+      }
+      
+      showCelebration() {
+        document.getElementById('celebration').classList.add('show');
+        setTimeout(() => {
+          document.getElementById('celebration').classList.remove('show');
+        }, 2000);
+      }
+      
+      updateRange() {
+        document.getElementById('minRange').textContent = this.currentMin;
+        document.getElementById('maxRange').textContent = this.currentMax;
+        document.getElementById('rangeText').textContent = 
+          `Die Zahl liegt zwischen ${this.currentMin} und ${this.currentMax}`;
+      }
+      
+      updateRangeProgress() {
+        const guess = parseInt(document.getElementById('guessInput').value) || this.currentMin;
+        const config = this.difficulties[this.currentDifficulty];
+        const progress = ((guess - this.currentMin) / (this.currentMax - this.currentMin)) * 100;
+        document.getElementById('rangeProgress').style.width = `${Math.max(0, Math.min(100, progress))}%`;
+      }
+      
+      updateHistory() {
+        if (this.guessHistory.length === 0) return;
+        
+        const historySection = document.getElementById('historySection');
+        const historyList = document.getElementById('historyList');
+        
+        historySection.style.display = 'block';
+        historyList.innerHTML = this.guessHistory.map(item => {
+          const className = item.result === 'low' ? 'history-low' : 
+                          item.result === 'high' ? 'history-high' : 'history-correct';
+          return `<div class="history-item ${className}">${item.guess}</div>`;
+        }).join('');
+      }
+      
+      getHint() {
+        if (this.gameOver) return;
+        
+        this.hintsUsed++;
+        const config = this.difficulties[this.currentDifficulty];
+        const range = this.currentMax - this.currentMin + 1;
+        
+        let hintText = '';
+        
+        if (this.hintsUsed === 1) {
+          // First hint: even/odd
+          hintText = this.secretNumber % 2 === 0 ? 
+            'Die Zahl ist gerade.' : 'Die Zahl ist ungerade.';
+        } else if (this.hintsUsed === 2) {
+          // Second hint: quarter hint
+          const quarter = Math.ceil((this.currentMax - this.currentMin + 1) / 4);
+          const quarterIndex = Math.floor((this.secretNumber - this.currentMin) / quarter);
+          hintText = `Die Zahl liegt im ${['ersten', 'zweiten', 'dritten', 'vierten'][quarterIndex]} Viertel des aktuellen Bereichs.`;
+        } else if (this.hintsUsed === 3) {
+          // Third hint: sum of digits
+          const digitSum = this.secretNumber.toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+          hintText = `Die Quersumme der Zahl ist ${digitSum}.`;
+        } else {
+          // Additional hints: closer/further
+          const lastGuess = this.guessHistory[this.guessHistory.length - 1];
+          if (lastGuess) {
+            const lastDistance = Math.abs(lastGuess.guess - this.secretNumber);
+            hintText = lastDistance <= 5 ? 
+              'Du warst sehr nah dran!' : 
+              lastDistance <= 15 ? 'Du warst schon in der Nähe.' : 'Du warst noch weit weg.';
+          } else {
+            hintText = 'Versuche es einfach weiter!';
+          }
+        }
+        
+        document.getElementById('hintText').textContent = `💡 Tipp ${this.hintsUsed}: ${hintText}`;
+        document.getElementById('hintSection').style.display = 'block';
+      }
+      
+      saveGame(won) {
+        const stats = this.loadStatistics();
+        
+        stats.totalGames++;
+        stats.totalAttempts += this.attempts;
+        
+        if (won) {
+          stats.gamesWon++;
+          
+          const difficultyKey = `best${this.currentDifficulty.charAt(0).toUpperCase() + this.currentDifficulty.slice(1)}`;
+          if (!stats[difficultyKey] || this.attempts < stats[difficultyKey]) {
+            stats[difficultyKey] = this.attempts;
+          }
+        }
+        
+        localStorage.setItem('numberGuessingStats', JSON.stringify(stats));
+        this.updateStatisticsDisplay();
+      }
+      
+      loadStatistics() {
+        const defaultStats = {
+          totalGames: 0,
+          gamesWon: 0,
+          totalAttempts: 0,
+          currentStreak: 0,
+          bestStreak: 0,
+          bestEasy: null,
+          bestMedium: null,
+          bestHard: null
+        };
+        
+        try {
+          const stored = localStorage.getItem('numberGuessingStats');
+          return stored ? { ...defaultStats, ...JSON.parse(stored) } : defaultStats;
+        } catch {
+          return defaultStats;
+        }
+      }
+      
+      updateStatisticsDisplay() {
+        const stats = this.loadStatistics();
+        
+        document.getElementById('totalGames').textContent = stats.totalGames;
+        document.getElementById('avgAttempts').textContent = 
+          stats.gamesWon > 0 ? Math.round(stats.totalAttempts / stats.gamesWon) : '0';
+        
+        // Update best score for current difficulty
+        const difficultyKey = `best${this.currentDifficulty.charAt(0).toUpperCase() + this.currentDifficulty.slice(1)}`;
+        document.getElementById('bestScore').textContent = stats[difficultyKey] || '-';
+      }
+    }
+    
+    // Global functions for onclick handlers
+    let game;
+    
+    function setDifficulty(difficulty) {
+      game.setDifficulty(difficulty);
+    }
+    
+    function makeGuess() {
+      game.makeGuess();
+    }
+    
+    function newGame() {
+      game.newGame();
+    }
+    
+    function getHint() {
+      game.getHint();
+    }
+    
+    // Initialize game when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      game = new NumberGuessingGame();
+    });
+  </script>
+</body>
+</html>
